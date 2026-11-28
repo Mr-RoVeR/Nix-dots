@@ -61,6 +61,7 @@ in
       curl
       unzip
       nodejs
+      rust-analyzer
     ];
   };
 
@@ -69,6 +70,5 @@ in
     VISUAL = "nvim";
   };
 
-  # Nix builds parsers, so Neovim does not need to compile/download them at runtime.
   xdg.dataFile."nvim/site/pack/nix/start/nvim-treesitter".source = treesitterParsers;
 }
