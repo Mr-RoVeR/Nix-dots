@@ -1,2 +1,1 @@
-require("rover.core")
-require("rover.lazy")
+/nix/store/r41rvcj4kkxqz6cl8p5297qv47vvffmy-home-manager-files/.config/nvim/init.lua
