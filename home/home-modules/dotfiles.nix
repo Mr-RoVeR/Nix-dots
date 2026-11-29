@@ -1,7 +1,5 @@
-{ config, ... }:
+{ config,lib, ... }:
 let
-  xdg.configFile."nvim".source =
-    config.lib.file.mkOutOfStoreSymlink "/home/rover/nixos-config/dots/nvim";
   dots = "${config.home.homeDirectory}/nixos-config/dots";
   link = path: config.lib.file.mkOutOfStoreSymlink "${dots}/${path}";
 in
@@ -17,6 +15,9 @@ in
     "rofi".source = link "rofi";
     "strawberry".source = link "strawberry";
     "waybar".source = link "waybar";
+    "nvim".source = link "nvim";
+    "nvim/init.lua".enable = lib.mkForce false;
+
   };
 
 }
