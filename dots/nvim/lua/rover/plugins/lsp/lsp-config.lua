@@ -52,7 +52,6 @@ return {
 			end,
 		})
 
-		-- Paste your own icon glyphs back between the quotes
 		vim.diagnostic.config({
 			signs = {
 				text = {
@@ -64,10 +63,8 @@ return {
 			},
 		})
 
-		-- Applied to every server
 		vim.lsp.config("*", { capabilities = cmp_nvim_lsp.default_capabilities() })
 
-		-- Server-specific settings
 		vim.lsp.config("lua_ls", {
 			settings = {
 				Lua = {
@@ -77,7 +74,6 @@ return {
 			},
 		})
 
-		-- The servers themselves come from Nix (nvimExtraPackages in neovim.nix), not Mason
 		vim.lsp.enable({
 			"lua_ls",
 			"nixd",
@@ -89,6 +85,7 @@ return {
 			"ruff",
 			"ts_ls",
 			"svelte",
+			"clangd",
 		})
 	end,
 }
