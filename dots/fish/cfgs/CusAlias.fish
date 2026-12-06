@@ -1,7 +1,7 @@
 #Handy ones
-alias v 'nvim'
+alias v nvim
 alias vv 'v .'
-alias ff 'fastfetch'
+alias ff fastfetch
 alias fm 'yazi .'
 alias fzfp 'fzf --preview="bat --color=always {}"'
 alias grep 'ugrep --color=auto'
@@ -34,18 +34,24 @@ alias ll 'eza -l --color=always --group-directories-first --icons'
 alias lt 'eza -aT --color=always --group-directories-first --icons'
 alias l. 'eza -ald --color=always --group-directories-first --icons .*'
 
-
 # Navigation
 alias .. 'cd ..'
 alias ... 'cd ../..'
 alias .... 'cd ../../..'
 alias ..... 'cd ../../../..'
 alias ...... 'cd ../../../../..'
-alias cdd 'cd /run/media/rover'
+alias cdev 'cd $HOME/Resources/DevOps-Library'
+alias cdr 'cd $HOME/Documents/Repos'
 alias cdw 'cd ~/WorkSpace'
-alias cd. 'cd ~/.config'
+alias cdd 'cd ~/nixos-config/dots/'
 
 #NixOS alias
 alias NixRebuild 'sudo nixos-rebuild switch --flake /home/rover/nixos-config#NixOS'
 alias !hypr 'dbus-run-session start-hyprland'
-alias Nis 'nix-search'
+alias ns nix-search
+alias
+
+#DoomEmacs
+alias dsync '~/.config/emacs/bin/doom sync'
+alias em emacs
+alias em. 'emacs .'
