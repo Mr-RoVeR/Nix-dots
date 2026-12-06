@@ -39,6 +39,7 @@ in
       typescript-language-server
       svelte-language-server
       rust-analyzer
+      clang-tools
 
       # Linters and formatters
       eslint_d
@@ -63,11 +64,6 @@ in
       nodejs
       rust-analyzer
     ];
-  };
-
-  home.sessionVariables = {
-    EDITOR = "nvim";
-    VISUAL = "nvim";
   };
 
   xdg.dataFile."nvim/site/pack/nix/start/nvim-treesitter".source = treesitterParsers;

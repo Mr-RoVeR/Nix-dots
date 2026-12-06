@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-
+{ pkgs, inputs, ... }:
 {
   gtk = {
     enable = true;
@@ -33,8 +32,6 @@
     gtk.enable = true;
     x11.enable = true;
 
-    # Enable this if the cursor theme supports Hyprcursor.
-    # hyprcursor.enable = true;
   };
 
   qt = {
@@ -46,9 +43,9 @@
   programs.rofi = {
     enable = true;
     package = pkgs.rofi;
-
     plugins = with pkgs; [
       rofi-calc
+      rofi-emoji
     ];
   };
 

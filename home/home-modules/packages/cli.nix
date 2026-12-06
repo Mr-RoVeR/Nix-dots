@@ -1,4 +1,10 @@
 { pkgs, ... }: {
+  programs.git.enable = true;
+  programs.gh = {
+    enable = true;
+    settings.git_protocol = "ssh";
+  };
+
   home.packages = with pkgs; [
     jq
     htop
@@ -8,5 +14,14 @@
     unzip
     tree
     fastfetch
+    fish
+    starship
+    libtool
+    cmake
+    gnumake
+    tmux
+    fd
+    bat
+
   ];
 }

@@ -6,6 +6,7 @@
     vesktop
     librewolf
     brave
-    ladybird
+    zeal
+    kiwix
   ];
 }

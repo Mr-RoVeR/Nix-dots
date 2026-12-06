@@ -3,6 +3,7 @@
     ffmpeg-full
     gnumake
     gvfs
-    xdg-desktop-portal-hyprland
+    xdg-desktop-portal
+    mission-center
   ];
 }

@@ -2,12 +2,11 @@
   home.packages = with pkgs; [
     awww
     waybar
-    rofimoji
     yazi
     grim
     slurp
     aria2
-    yt-dlp
+    deno
     hypridle
     libreoffice-fresh
     wl-clipboard
