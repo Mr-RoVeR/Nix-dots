@@ -1,9 +1,8 @@
 {
     "logo": {
-        "source": "$HOME/nixos-config/dots/fastfetch/NixOS.png",
-        "type": "kitty-direct",
-        "height": 17,
-        "width": 37,
+        "source": "$HOME/nixos-config/dots/fastfetch/NixOS-Rainbow.png",
+        "height": 16,
+        "width": 40,
         "padding": {
             "top": 5,
             "left": 3
