@@ -118,3 +118,7 @@
 
 (after! emms
   (setq emms-source-file-default-directory "~/Music/"))
+
+(after! doom-modeline
+  (setq doom-modeline-vcs t
+        doom-modeline-vcs-max-length 20))

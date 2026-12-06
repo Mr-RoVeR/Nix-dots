@@ -14,7 +14,7 @@
        hl-todo
        indent-guides
        ligatures
-       modeline
+       (modeline +light)
        nav-flash
        ophints
        (popup +defaults)
@@ -58,6 +58,7 @@
        :tools
        direnv
        docker
+       magit
        editorconfig
        (eval +overlay)
        (lookup +dictionary +docsets)
