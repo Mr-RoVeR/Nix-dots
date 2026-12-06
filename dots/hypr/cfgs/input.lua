@@ -16,7 +16,7 @@ hl.config({
 		force_no_accel = true,
 		sensitivity = 0.0,
 
-		follow_mouse = 1,
+		follow_mouse = 0,
 	},
 
 	cursor = {
