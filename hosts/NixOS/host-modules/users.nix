@@ -8,6 +8,13 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+      "video"
+      "audio"
+      "libvirtd"
+      "kvm"
+      "docker"
+      "input"
+      "wireshark"
     ];
   };
 }
