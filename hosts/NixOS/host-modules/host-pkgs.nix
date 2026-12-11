@@ -1,5 +1,6 @@
 { pkgs, ... }:
 {
+  services.fwupd.enable = true;
   environment.systemPackages = with pkgs; [
     wget
     git
@@ -8,5 +9,8 @@
     hyprpolkitagent
     brightnessctl
     nwg-displays
+    dmidecode
+    fwupd
+    efibootmgr
   ];
 }

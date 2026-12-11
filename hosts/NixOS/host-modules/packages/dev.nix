@@ -5,6 +5,7 @@
   environment.systemPackages = with pkgs; [
     man-pages
     man-pages-posix
+
   ];
   programs.wireshark = {
     enable = true;
