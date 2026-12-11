@@ -8,5 +8,6 @@
     brave
     zeal
     kiwix
+    kiwix-tools
   ];
 }

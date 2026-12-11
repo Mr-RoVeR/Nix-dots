@@ -3,6 +3,8 @@
   services.emacs = {
     enable = true;
     defaultEditor = true;
+    client.enable = true;
+    socketActivation.enable = true;
     extraOptions = [
       "--init-directory=${config.xdg.configHome}/emacs"
     ];
@@ -32,6 +34,7 @@
     nerd-fonts.jetbrains-mono
     nerd-fonts.symbols-only
     inter
+    emacs-lsp-booster
 
     (aspellWithDicts (d: [ d.en ]))
     pandoc
