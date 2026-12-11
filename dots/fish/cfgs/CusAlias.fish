@@ -1,5 +1,5 @@
 #Handy ones
-alias ff 'fastfetch'
+alias ff fastfetch
 alias fm 'yazi .'
 alias fzfp 'fzf --preview="bat --color=always {}"'
 alias grep 'ugrep --color=auto'
@@ -46,9 +46,9 @@ alias cdd 'cd ~/nixos-config/dots/'
 #NixOS alias
 alias NixRebuild 'sudo nixos-rebuild switch --flake /home/rover/nixos-config#NixOS'
 alias !hypr 'dbus-run-session start-hyprland'
-alias ns 'nix-search'
+alias ns nix-search
 
 #DoomEmacs
 alias dsync '~/.config/emacs/bin/doom sync'
-alias em 'emacs'
-alias em. 'emacs .'
+alias em 'emacsclient -cna "" '
+alias em. 'emacsclient -cna "" .'
