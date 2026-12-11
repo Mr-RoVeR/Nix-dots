@@ -57,7 +57,6 @@
 
        :tools
        direnv
-       docker
        magit
        editorconfig
        (eval +overlay)
@@ -95,6 +94,7 @@
        (yaml +lsp +tree-sitter)
        ;;(java +lsp +tree-sitter)
        (go +lsp +tree-sitter)
+       (docker + lsp +tree-sitter)
        
        :app
        calendar

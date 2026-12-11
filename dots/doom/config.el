@@ -122,3 +122,12 @@
 (after! doom-modeline
   (setq doom-modeline-vcs t
         doom-modeline-vcs-max-length 20))
+
+
+(after! eglot
+  (setq-default eglot-workspace-configuration
+                '(:nil
+                  (:diagnostics
+                   (:flake
+                    (:autoArchive t)))))
+  )
