@@ -48,7 +48,7 @@ alias NixRebuild 'sudo nixos-rebuild switch --flake /home/rover/nixos-config#Nix
 alias !hypr 'dbus-run-session start-hyprland'
 alias ns nix-search
 
-#DoomEmacs
-alias dsync '~/.config/emacs/bin/doom sync'
-alias em 'emacsclient -cna "" '
+#Editor
+alias v 'nvim'
+alias vv 'nvim .'
 alias em. 'emacsclient -cna "" .'
