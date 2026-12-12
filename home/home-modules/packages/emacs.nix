@@ -1,107 +1,117 @@
-{ config, pkgs, ... }:
-let
-  emacsPackage = (pkgs.emacsPackagesFor pkgs.emacs-pgtk).emacsWithPackages (epkgs: [
-    epkgs.treesit-grammars.with-all-grammars
+{ pkgs, ... }:
 
-    # Completion and navigation.
-    epkgs.vertico
-    epkgs.orderless
-    epkgs.marginalia
-    epkgs.consult
-    epkgs.embark
-    epkgs.corfu
-    epkgs.cape
-    epkgs.which-key
-
-    # Coding, Git, and editing.
-    epkgs.magit
-    epkgs.diff-hl
-    epkgs.yasnippet
-    epkgs.yasnippet-snippets
-    epkgs.rainbow-delimiters
-    epkgs.nix-mode
-    epkgs.web-mode
-    epkgs.markdown-mode
-    epkgs.yaml-mode
-    epkgs.lua-mode
-    epkgs.dockerfile-mode
-
-    # Tsoding's Gruber Darker theme and optional Eglot JSON-RPC booster.
-    epkgs.gruber-darker-theme
-    epkgs.eglot-booster
-  ]);
-in
 {
-  services.emacs = {
+  programs.emacs = {
     enable = true;
-    defaultEditor = true;
-    client.enable = true;
-    socketActivation.enable = true;
-    extraOptions = [
-      "--init-directory=${config.xdg.configHome}/emacs"
+
+    # Native Wayland support for Hyprland
+    package = pkgs.emacs-pgtk;
+
+    extraPackages = epkgs: with epkgs; [
+      evil
+      evil-collection
+      evil-surround
+      evil-commentary
+      evil-mc
+      general
+      which-key
+
+      tokyo-night
+      doom-modeline
+      nerd-icons
+      dashboard
+      centaur-tabs
+      indent-bars
+      rainbow-mode
+      hl-todo
+      diff-hl
+
+      # COMPLETION & FUZZY FINDING
+      vertico
+      orderless
+      marginalia
+      consult
+      embark
+      embark-consult
+
+      # In-buffer completion
+      corfu
+      cape
+
+      # SNIPPETS
+      yasnippet
+      yasnippet-snippets
+
+      # FILE NAVIGATION & PROJECT MANAGEMENT
+      treemacs
+      treemacs-evil
+      treemacs-nerd-icons
+      harpoon
+      perspective
+
+      # CODE EDITING & FORMATTING
+      apheleia
+      treesit-auto
+      treesit-grammars.with-all-grammars
+
+      # GIT
+      magit
+
+      # TERMINAL
+      vterm
+
+      # ORG MODE
+      org-modern
+
+      # UNDO
+      vundo
     ];
   };
 
-  programs.emacs = {
-    enable = true;
-    package = emacsPackage;
-  };
-
-  programs.direnv = {
-    enable = true;
-    nix-direnv.enable = true;
-  };
-
-  fonts.fontconfig.enable = true;
-  home.sessionPath = [ "${config.xdg.configHome}/emacs/bin" ];
+  # SYSTEM DEVELOPMENT TOOLS
 
   home.packages = with pkgs; [
-    sqlite
-    libxml2
-    dockerfmt
-    gopls
-    editorconfig-core-c
-    nerd-fonts.jetbrains-mono
-    nerd-fonts.symbols-only
-    inter
-    emacs-lsp-booster
 
-    (aspellWithDicts (d: [ d.en ]))
-    pandoc
-    graphviz
-    gnuplot
-    mpv
+    # Core utilities
+    git
+    ripgrep
+    fd
+    tree
+    file
+    unzip
+    zip
+
+    # C / C++
+    clang-tools
+    cmake
+    gnumake
     gdb
-    (texlive.withPackages (
-      ps: with ps; [
-        scheme-small
-        dvisvgm
-        latexmk
-      ]
-    ))
 
-    # Language servers.
+    # Python
+    python3
+    python3Packages.python-lsp-server
+    black
+    isort
+
+    # Nix
     nil
-    basedpyright
-    ruff
+    nixfmt
+
+    # JavaScript / TypeScript / Web
+    nodejs
+    typescript
     typescript-language-server
     vscode-langservers-extracted
-    svelte-language-server
-    bash-language-server
-    lua-language-server
-    rust-analyzer
-    clang-tools
-    yaml-language-server
-    texlab
-    marksman
-
-    # Formatters and linters.
-    eslint_d
     prettier
-    nixfmt
-    stylua
-    shfmt
+
+    # Shell scripting
+    bash-language-server
     shellcheck
-    rustfmt
+    shfmt
+
+    # Lua
+    lua-language-server
+    stylua
+
   ];
 }

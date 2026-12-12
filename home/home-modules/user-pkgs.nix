@@ -7,7 +7,7 @@
     ./packages/fonts.nix
     ./packages/internet.nix
     ./packages/lang.nix
-    #    ./packages/neovim.nix
+    ./packages/neovim.nix
     ./packages/spotify.nix
     ./packages/utilities.nix
     ./packages/WM-rel-apps.nix
