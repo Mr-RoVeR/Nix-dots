@@ -8,6 +8,7 @@
     ./packages/network.nix
     ./packages/power.nix
     ./packages/Virtualisation.nix
+    ./packages/update.nix
   ];
 
   nix.settings.experimental-features = [
