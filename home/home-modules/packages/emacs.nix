@@ -1,4 +1,36 @@
 { config, pkgs, ... }:
+let
+  emacsPackage = (pkgs.emacsPackagesFor pkgs.emacs-pgtk).emacsWithPackages (epkgs: [
+    epkgs.treesit-grammars.with-all-grammars
+
+    # Completion and navigation.
+    epkgs.vertico
+    epkgs.orderless
+    epkgs.marginalia
+    epkgs.consult
+    epkgs.embark
+    epkgs.corfu
+    epkgs.cape
+    epkgs.which-key
+
+    # Coding, Git, and editing.
+    epkgs.magit
+    epkgs.diff-hl
+    epkgs.yasnippet
+    epkgs.yasnippet-snippets
+    epkgs.rainbow-delimiters
+    epkgs.nix-mode
+    epkgs.web-mode
+    epkgs.markdown-mode
+    epkgs.yaml-mode
+    epkgs.lua-mode
+    epkgs.dockerfile-mode
+
+    # Tsoding's Gruber Darker theme and optional Eglot JSON-RPC booster.
+    epkgs.gruber-darker-theme
+    epkgs.eglot-booster
+  ]);
+in
 {
   services.emacs = {
     enable = true;
@@ -9,12 +41,10 @@
       "--init-directory=${config.xdg.configHome}/emacs"
     ];
   };
+
   programs.emacs = {
     enable = true;
-    package = (pkgs.emacsPackagesFor pkgs.emacs-pgtk).emacsWithPackages (epkgs: [
-      epkgs.treesit-grammars.with-all-grammars
-      epkgs.pdf-tools
-    ]);
+    package = emacsPackage;
   };
 
   programs.direnv = {
@@ -41,6 +71,7 @@
     graphviz
     gnuplot
     mpv
+    gdb
     (texlive.withPackages (
       ps: with ps; [
         scheme-small
@@ -49,7 +80,7 @@
       ]
     ))
 
-    # Language servers
+    # Language servers.
     nil
     basedpyright
     ruff
@@ -64,7 +95,7 @@
     texlab
     marksman
 
-    # Linters / formatters
+    # Formatters and linters.
     eslint_d
     prettier
     nixfmt
