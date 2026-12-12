@@ -1,23 +1,29 @@
-;;; early-init.el --- Startup settings -*- lexical-binding: t; -*-
+;;; early-init.el --- Fast, quiet startup -*- lexical-binding: t; -*-
 
-;; Nix owns package installation.  Do not let package.el download or mutate
-;; packages behind the system configuration's back.
-(setq package-enable-at-startup nil
-      package-quickstart nil
+;; Keep startup GC inexpensive, then restore normal values in init.el.
+(setq gc-cons-threshold most-positive-fixnum
+      gc-cons-percentage 0.6
+      package-enable-at-startup nil
       frame-inhibit-implied-resize t
       inhibit-startup-screen t
-      gc-cons-threshold (* 128 1024 1024)
-      gc-cons-percentage 0.6)
+      inhibit-startup-message t
+      inhibit-startup-echo-area-message user-login-name)
 
-;; Keep startup quiet and give the first frame a little more room.
-(setq initial-scratch-message nil
-      inhibit-startup-echo-area-message (user-login-name))
+;; Remove the default GUI chrome before the first frame is drawn.
+(push '(menu-bar-lines . 0) default-frame-alist)
+(push '(tool-bar-lines . 0) default-frame-alist)
+(push '(vertical-scroll-bars . nil) default-frame-alist)
+(push '(horizontal-scroll-bars . nil) default-frame-alist)
 
-(menu-bar-mode -1)
-(tool-bar-mode -1)
-(scroll-bar-mode -1)
+;; Catppuccin Mocha startup colours prevent the white flash.
+(push '(background-color . "#1e1e2e") default-frame-alist)
+(push '(foreground-color . "#cdd6f4") default-frame-alist)
 
-(add-to-list 'default-frame-alist '(alpha-background . 95))
-(add-to-list 'default-frame-alist '(cursor-type . box))
+;; NixOS / Hyprland friendly font.
+(push '(font . "JetBrainsMono Nerd Font-14") default-frame-alist)
+
+;; Avoid resizing the frame repeatedly while the UI initializes.
+(setq frame-resize-pixelwise t
+      frame-inhibit-implied-resize t)
 
 ;;; early-init.el ends here

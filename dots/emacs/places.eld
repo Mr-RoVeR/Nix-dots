@@ -1,0 +1,2 @@
+;;; -*- coding: utf-8; mode: lisp-data -*-
+(("/home/rover/nixos-config/dots/emacs/early-init.el" . 1020) ("/home/rover/nixos-config/home/home-modules/packages/emacs.nix" . 331) ("/home/rover/nixos-config/dots/emacs/init.el" . 20258))
