@@ -1,4 +1,5 @@
 { pkgs, ... }:
+
 let
   treesitterParsers = pkgs.vimPlugins.nvim-treesitter.withPlugins (p: [
     p.lua
@@ -28,6 +29,8 @@ in
     enable = true;
     viAlias = true;
     vimAlias = true;
+    defaultEditor = true;
+
     extraPackages = with pkgs; [
       # Language servers
       lua-language-server
@@ -62,7 +65,6 @@ in
       curl
       unzip
       nodejs
-      rust-analyzer
     ];
   };
 

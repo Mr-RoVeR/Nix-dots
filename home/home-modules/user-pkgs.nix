@@ -12,7 +12,6 @@
     ./packages/utilities.nix
     ./packages/WM-rel-apps.nix
     ./packages/yt-dlp.nix
-    ./packages/emacs.nix
 
   ];
 }
