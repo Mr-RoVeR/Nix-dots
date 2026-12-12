@@ -4,8 +4,6 @@ let
   link = path: config.lib.file.mkOutOfStoreSymlink "${dots}/${path}";
 in
 {
-  xdg.configFile."doom".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dots/doom";
   xdg.configFile = {
     "dunst".source = link "dunst";
     "fastfetch".source = link "fastfetch";
@@ -17,9 +15,10 @@ in
     "rofi".source = link "rofi";
     "strawberry".source = link "strawberry";
     "waybar".source = link "waybar";
-    "nvim".source = link "nvim";
-    "nvim/init.lua".enable = lib.mkForce false;
+#    "nvim".source = link "nvim";
+#    "nvim/init.lua".enable = lib.mkForce false;
     "mpv".source = link "mpv";
+  "emacs".source = link "emacs";
 
   };
 
