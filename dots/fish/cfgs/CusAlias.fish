@@ -51,4 +51,3 @@ alias ns nix-search
 #Editor
 alias v 'nvim'
 alias vv 'nvim .'
-alias em. 'emacsclient -cna "" .'
