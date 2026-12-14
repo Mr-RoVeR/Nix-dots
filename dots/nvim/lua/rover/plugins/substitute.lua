@@ -1,16 +1,52 @@
 return {
 	"gbprod/substitute.nvim",
-	event = { "BufReadPre", "BufNewFile" },
+
+	event = "VeryLazy",
+
 	config = function()
 		local substitute = require("substitute")
+		local exchange = require("substitute.exchange")
+		local map = vim.keymap.set
 
-		substitute.setup()
+		-- Initialize plugin
+		substitute.setup({
+			highlight_substituted_text = {
+				enabled = true,
+				timer = 500,
+			},
+		})
 
-		local keymap = vim.keymap
+		-- Replace using a motion
+		map("n", "<leader>vp", substitute.operator, {
+			desc = "Replace with yanked text",
+		})
 
-		keymap.set("n", "s", substitute.operator, { desc = "Substitute with motion" })
-		keymap.set("n", "ss", substitute.line, { desc = "Substitute line" })
-		keymap.set("n", "S", substitute.eol, { desc = "Substitute to end of line" })
-		keymap.set("x", "s", substitute.visual, { desc = "Substitute in visual mode" })
+		-- Replace entire line
+		map("n", "<leader>vl", substitute.line, {
+			desc = "Replace entire line",
+		})
+
+		-- Replace to end of line
+		map("n", "<leader>ve", substitute.eol, {
+			desc = "Replace to end of line",
+		})
+
+		-- Replace visual selection
+		map("x", "<leader>vp", substitute.visual, {
+			desc = "Replace selection",
+		})
+
+		-- Exchange two text objects
+		map("n", "<leader>vx", exchange.operator, {
+			desc = "Exchange text objects",
+		})
+
+		map("n", "<leader>vxx", exchange.line, {
+			desc = "Exchange lines",
+		})
+
+		map("x", "<leader>vx", exchange.visual, {
+			desc = "Exchange visual selection",
+		})
 	end,
 }
