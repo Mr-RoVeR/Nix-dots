@@ -1,8 +1,13 @@
 #!/run/current-system/sw/bin/env bash
 set -euo pipefail
 
-dir="$HOME/nixos-config/dots/rofi"
-theme='style'
+if pgrep -x rofi >/dev/null 2>&1; then
+    pkill -x rofi
+    exit 0
+fi
+
+dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+theme="style"
 mode="${1:-drun}"
 
 ID="linux"
@@ -11,17 +16,6 @@ VERSION_ID=""
 if [ -r /etc/os-release ]; then
     source /etc/os-release
 fi
-
-case "$ID" in
-    nixos)   ICON="" ;;
-    gentoo)  ICON="" ;;
-    arch)    ICON="" ;;
-    fedora)  ICON="" ;;
-    freebsd) ICON="" ;;
-    debian)  ICON="" ;;
-    ubuntu)  ICON="" ;;
-    *)       ICON="" ;;
-esac
 
 DISTRO_SPACED="$(sed 's/./& /g; s/ $//' <<< "${NAME^^}")"
 
@@ -52,12 +46,11 @@ UP_M="$(((UP_INT % 3600) / 60))"
 VER_PART="${VERSION_ID:+${VERSION_ID} · }"
 STATS="${VER_PART}${KERNEL} · up ${UP_H}h ${UP_M}m"
 
-ART="<span size='57344' foreground='#c89bff'>${ICON}</span>&#10;&#10;<span size='13312' foreground='#e2e8ff'><b>${DISTRO_SPACED}</b></span>&#10;<span size='10240' foreground='#7d80a3'>${WM} · ${ENV_INFO}</span>&#10;<span size='8704' foreground='#4d4e6b'>${STATS}</span>"
-
 exec rofi \
     -show "$mode" \
+    -config "${dir}/config.rasi" \
     -theme "${dir}/${theme}.rasi" \
-    -theme-str "textbox-logo   { str: \"${ICON}\"; }" \
+    -theme-str "icon-logo      { filename: \"${dir}/nix-logo.png\"; }" \
     -theme-str "textbox-distro { str: \"${DISTRO_SPACED}\"; }" \
     -theme-str "textbox-sub    { str: \"${WM} · ${ENV_INFO}\"; }" \
     -theme-str "textbox-stats  { str: \"${STATS}\"; }"

@@ -1,22 +1,27 @@
 * {
     font:                        "JetBrainsMono Nerd Font 12";
 
-    base:                        #25253a;
-    mantle:                      #1c1c2e;
-    crust:                       #13131f;
-    surface0:                    #36374f;
-    surface1:                    #4d4e6b;
-    overlay0:                    #7d80a3;
-    text:                        #e2e8ff;
-    subtext0:                    #b8bfe0;
+    base:                        #191724;
+    base-alpha:                  #191724f2;
+    surface:                     #1f1d2e;
+    overlay:                     #26233a;
+    muted:                       #6e6a86;
+    subtle:                      #908caa;
+    text:                        #e0def4;
 
-    mauve:                       #c89bff;
-    pink:                        #ff9ae0;
-    red:                         #ff6e8a;
-    yellow:                      #ffde67;
-    green:                       #8cf0a0;
-    sky:                         #6ee4f8;
-    lavender:                    #a8b5ff;
+    love:                        #eb6f92;
+    gold:                        #f6c177;
+    rose:                        #ebbcba;
+    pine:                        #31748f;
+    foam:                        #9ccfd8;
+    iris:                        #c4a7e7;
+
+    highlight-low:               #21202e;
+    highlight-med:               #403d52;
+    highlight-high:              #524f67;
+
+    background-color:            transparent;
+    text-color:                  @text;
 }
 
 window {
@@ -30,9 +35,9 @@ window {
     enabled:                     true;
     border:                      2px;
     border-radius:               20px;
-    border-color:                @mauve;
+    border-color:                @rose;
     cursor:                      "default";
-    background-color:            #1c1c2ef2;
+    background-color:            @base-alpha;
 }
 
 mainbox {
@@ -42,10 +47,12 @@ mainbox {
     orientation:                 horizontal;
     children:                    [ "imagebox", "listbox" ];
 }
-
 imagebox {
-    padding:                     15px;
-    background-color:            @base;
+    width:                       340px;
+    padding:                     18px;
+    background-color:            @surface;
+    border:                      0px 1px 0px 0px;
+    border-color:                @highlight-med;
     border-radius:               18px 0px 0px 18px;
     orientation:                 vertical;
     children:                    [ "inputbar", "brand-box", "mode-switcher" ];
@@ -54,20 +61,20 @@ imagebox {
 brand-box {
     orientation:                 vertical;
     expand:                      true;
-    padding:                     80px 0px 0px 0px;
-    spacing:                     6px;
+    padding:                     72px 0px 0px 0px;
+    spacing:                     8px;
     background-color:            transparent;
-    children:                    [ "textbox-logo", "textbox-distro", "textbox-sub", "textbox-stats" ];
+    children:                    [ "icon-logo", "textbox-distro", "textbox-sub", "textbox-stats" ];
 }
 
-textbox-logo {
+icon-logo {
     expand:                      false;
-    padding:                     0px 40px 0px 0px;
-    background-color:            transparent;
-    text-color:                  @mauve;
-    font:                        "JetBrainsMono Nerd Font 70";
+    filename:                    "nix-logo.png";
+    size:                        116px;
+    padding:                     0px 0px 8px 0px;
     horizontal-align:            0.5;
-    str:                         "";
+    vertical-align:              0.5;
+    background-color:            transparent;
 }
 
 textbox-distro {
@@ -84,7 +91,7 @@ textbox-sub {
     expand:                      false;
     padding:                     0px;
     background-color:            transparent;
-    text-color:                  @overlay0;
+    text-color:                  @subtle;
     font:                        "JetBrainsMono Nerd Font 10";
     horizontal-align:            0.5;
     str:                         "Hyprland · NixOS";
@@ -94,14 +101,14 @@ textbox-stats {
     expand:                      false;
     padding:                     0px;
     background-color:            transparent;
-    text-color:                  @surface1;
+    text-color:                  @muted;
     font:                        "JetBrainsMono Nerd Font 9";
     horizontal-align:            0.5;
     str:                         "";
 }
 
 listbox {
-    spacing:                     20px;
+    spacing:                     16px;
     padding:                     20px;
     background-color:            transparent;
     orientation:                 vertical;
@@ -111,9 +118,11 @@ listbox {
 inputbar {
     enabled:                     true;
     spacing:                     12px;
-    padding:                     14px 16px;
+    padding:                     12px 16px;
+    border:                      1px;
+    border-color:                @highlight-med;
     border-radius:               14px;
-    background-color:            @surface0;
+    background-color:            @overlay;
     text-color:                  @text;
     children:                    [ "textbox-prompt-colon", "entry" ];
 }
@@ -122,38 +131,43 @@ textbox-prompt-colon {
     enabled:                     true;
     expand:                      false;
     str:                         "";
+    vertical-align:              0.5;
     background-color:            transparent;
-    text-color:                  @mauve;
+    text-color:                  @rose;
 }
 
 entry {
     enabled:                     true;
+    vertical-align:              0.5;
     background-color:            transparent;
     text-color:                  @text;
     cursor:                      text;
-    placeholder:                 "Search";
-    placeholder-color:           @overlay0;
+    placeholder:                 "Search...";
+    placeholder-color:           @muted;
 }
 
 mode-switcher {
     enabled:                     true;
-    spacing:                     12px;
+    spacing:                     10px;
     background-color:            transparent;
     text-color:                  @text;
 }
 
 button {
-    padding:                     12px;
-    border-radius:               14px;
-    background-color:            @surface0;
-    text-color:                  @subtext0;
+    padding:                     11px 8px;
+    border:                      1px;
+    border-color:                @highlight-low;
+    border-radius:               12px;
+    background-color:            @overlay;
+    text-color:                  @subtle;
     horizontal-align:            0.5;
     cursor:                      pointer;
 }
 
 button selected.normal {
-    background-color:            @mauve;
-    text-color:                  @crust;
+    background-color:            @rose;
+    border-color:                @rose;
+    text-color:                  @base;
 }
 
 listview {
@@ -168,7 +182,7 @@ listview {
     fixed-height:                true;
     fixed-columns:               true;
 
-    spacing:                     8px;
+    spacing:                     6px;
     background-color:            transparent;
     text-color:                  @text;
     cursor:                      "default";
@@ -176,48 +190,51 @@ listview {
 
 element {
     enabled:                     true;
-    spacing:                     15px;
-    padding:                     10px 12px;
-    border-radius:               14px;
+    spacing:                     14px;
+    padding:                     10px 14px;
+    border-radius:               12px;
     background-color:            transparent;
     text-color:                  @text;
     cursor:                      pointer;
 }
 
-element normal.normal {
+element normal.normal,
+element alternate.normal {
     background-color:            transparent;
     text-color:                  @text;
 }
 
-element normal.urgent {
-    background-color:            #ff6e8a40;
-    text-color:                  @red;
+element normal.urgent,
+element alternate.urgent {
+    background-color:            #eb6f9233;
+    text-color:                  @love;
 }
 
-element normal.active {
-    background-color:            #8cf0a033;
-    text-color:                  @green;
+element normal.active,
+element alternate.active {
+    background-color:            #9ccfd826;
+    text-color:                  @foam;
 }
 
 element selected.normal {
-    background-color:            @mauve;
-    text-color:                  @crust;
+    background-color:            @rose;
+    text-color:                  @base;
 }
 
 element selected.urgent {
-    background-color:            @red;
-    text-color:                  @crust;
+    background-color:            @love;
+    text-color:                  @base;
 }
 
 element selected.active {
-    background-color:            @green;
-    text-color:                  @crust;
+    background-color:            @foam;
+    text-color:                  @base;
 }
 
 element-icon {
     background-color:            transparent;
     text-color:                  inherit;
-    size:                        36px;
+    size:                        34px;
     cursor:                      inherit;
 }
 
@@ -234,9 +251,11 @@ message {
 }
 
 textbox {
-    padding:                     14px;
-    border-radius:               14px;
-    background-color:            @surface0;
+    padding:                     12px 16px;
+    border:                      1px;
+    border-color:                @pine;
+    border-radius:               12px;
+    background-color:            @overlay;
     text-color:                  @text;
     vertical-align:              0.5;
     horizontal-align:            0.0;
@@ -245,8 +264,8 @@ textbox {
 error-message {
     padding:                     14px;
     border:                      2px;
-    border-radius:               16px;
-    border-color:                @red;
-    background-color:            @mantle;
+    border-radius:               14px;
+    border-color:                @love;
+    background-color:            @surface;
     text-color:                  @text;
 }

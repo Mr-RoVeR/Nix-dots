@@ -1,11 +1,13 @@
 configuration {
-	modi:                       "drun,calc,run";
+    modi:                       "drun,calc,run";
     show-icons:                 true;
     display-drun:               "APPS";
-    display-calc:               "CALCULATE";
+    display-calc:               "CALC";
     display-run:                "RUN";
-	drun-display-format:        "{name}";
-	window-format:              "{w} · {c} · {t}";
+    display-window:             "WINDOWS";
+    drun-display-format:        "{name}";
+    window-format:              "{w} · {c} · {t}";
+    matching:                   "fuzzy";
+    sort:                       true;
+    sorting-method:             "fzf";
 }
-
-
