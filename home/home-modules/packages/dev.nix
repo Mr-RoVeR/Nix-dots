@@ -18,6 +18,11 @@
     nginx
     prometheus
     terraform
-
+    live-server
+    gdb
+    delve
+    python313Packages.debugpy
+    vscode-extensions.vadimcn.vscode-lldb
   ];
+  home.sessionVariables.CODELLDB = "${pkgs.vscode-extensions.vadimcn.vscode-lldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter/codelldb";
 }
