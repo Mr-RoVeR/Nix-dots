@@ -7,10 +7,8 @@ return {
 		"LazyGitFilter",
 		"LazyGitFilterCurrentFile",
 	},
-	dependencies = {
-		"nvim-lua/plenary.nvim",
-	},
+	dependencies = { "nvim-lua/plenary.nvim" },
 	keys = {
-		{ "<leader>lg", "<cmd>LazyGit<cr>", desc = "Open lazy git" },
+		{ "<leader>gg", "<cmd>LazyGit<CR>", desc = "Open LazyGit" },
 	},
 }

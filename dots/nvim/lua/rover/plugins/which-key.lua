@@ -4,18 +4,38 @@ return {
 
 	init = function()
 		vim.o.timeout = true
-		vim.o.timeoutlen = 500
+		vim.o.timeoutlen = 300
 	end,
+
+	keys = {
+		{
+			"<leader>hb",
+			function()
+				require("which-key").show({ global = false })
+			end,
+			desc = "Buffer local keymaps",
+		},
+	},
 
 	opts = {
 		preset = "modern",
-		delay = 300,
+		delay = 200,
+
 		defer = function(ctx)
 			return ctx.operator == "y" or ctx.operator == "d"
 		end,
 
 		triggers = {
 			{ "<auto>", mode = "nixstc" },
+		},
+
+		win = {
+			border = "rounded",
+			padding = { 1, 2 },
+		},
+
+		layout = {
+			spacing = 3,
 		},
 
 		sort = {
@@ -26,130 +46,50 @@ return {
 			"mod",
 		},
 
-		-- Icons and icon colours
 		icons = {
 			mappings = true,
 			colors = true,
 		},
 
 		spec = {
-			-- CODE
+			{ "<leader>b", group = "Buffers & Bookmarks", icon = { icon = "󰃃", color = "purple" } },
+			{ "<leader>c", group = "Code", icon = { icon = "󰅩", color = "cyan" }, mode = { "n", "v" } },
+			{ "<leader>cd", group = "Diagnostics & Trouble", icon = { icon = "󰅚", color = "red" } },
+			{ "<leader>cs", group = "Swap Textobjects", icon = { icon = "󰒭", color = "cyan" } },
+			{ "<leader>cz", group = "Folds", icon = { icon = "󰘖", color = "blue" } },
+			{ "<leader>d", group = "Debug", icon = { icon = "󰃤", color = "red" }, mode = { "n", "v" } },
+			{ "<leader>f", group = "Files", icon = { icon = "󰈔", color = "yellow" } },
+			{ "<leader>g", group = "Git", icon = { icon = "", color = "orange" }, mode = { "n", "v" } },
+			{ "<leader>h", group = "Help & System", icon = { icon = "󰋖", color = "yellow" } },
 			{
-				"<leader>c",
-				group = "Code",
-				icon = { icon = "󰅩", color = "cyan" },
+				"<leader>j",
+				group = "Jump (Flash)",
+				icon = { icon = "", color = "yellow" },
+				mode = { "n", "x", "o" },
 			},
-
-			-- DIAGNOSTICS
-			{
-				"<leader>d",
-				group = "Diagnostics",
-				icon = { icon = "󰒡", color = "red" },
-			},
-
-			-- EXPLORER
-			{
-				"<leader>e",
-				group = "File Explorer",
-				icon = { icon = "󰙅", color = "green" },
-			},
-
-			-- FIND
-			{
-				"<leader>f",
-				group = "Find",
-				icon = { icon = "󰍉", color = "yellow" },
-			},
-
-			-- LIVE SERVER
-			{
-				"<leader>l",
-				group = "Live Server",
-				icon = { icon = "󰖟", color = "green" },
-			},
-
-			-- TEXTOBJECT NAVIGATION
-			{
-				"<leader>n",
-				group = "Swap Next Textobject",
-				icon = { icon = "󰒭", color = "cyan" },
-			},
-
-			{
-				"<leader>p",
-				group = "Swap Previous Textobject",
-				icon = { icon = "󰒮", color = "blue" },
-			},
-
-			-- OPEN / TERMINAL
-			{
-				"<leader>o",
-				group = "Open",
-				icon = { icon = "󰆍", color = "azure" },
-			},
-
-			-- REFACTOR
 			{
 				"<leader>r",
-				group = "Refactor / LSP",
-				icon = { icon = "󰓕", color = "purple" },
+				group = "Registers & Yank",
+				icon = { icon = "󰆏", color = "green" },
+				mode = { "n", "v", "x" },
 			},
-
-			-- SEARCH
 			{
 				"<leader>s",
-				group = "Search",
+				group = "Search & Replace",
 				icon = { icon = "󰍉", color = "yellow" },
+				mode = { "n", "x" },
 			},
+			{ "<leader>t", group = "Terminal & Tools", icon = { icon = "󰆍", color = "azure" } },
+			{ "<leader>u", group = "UI & Appearance", icon = { icon = "󰔡", color = "purple" } },
+			{ "<leader>w", group = "Workspace", icon = { icon = "󰖲", color = "blue" } },
+			{ "<leader>ws", group = "Sessions", icon = { icon = "󰁯", color = "green" } },
+			{ "<leader>wt", group = "Tabs", icon = { icon = "󰓩", color = "cyan" } },
 
-			-- TABS
-			{
-				"<leader>t",
-				group = "Tabs",
-				icon = { icon = "󰓩", color = "cyan" },
-			},
-
-			-- WINDOWS
-			{
-				"<leader>w",
-				group = "Windows",
-				icon = { icon = "󰖲", color = "blue" },
-			},
-
-			-- TROUBLE
-			{
-				"<leader>x",
-				group = "Trouble",
-				icon = { icon = "󰅚", color = "orange" },
-			},
-
-			-- GIT
-			{
-				"<leader>g",
-				group = "Git",
-				icon = { icon = "", color = "orange" },
-			},
-
-			-- BOOKMARKS
-			{
-				"<leader>h",
-				group = "Bookmarks",
-				icon = { icon = "󰃃", color = "purple" },
-			},
-
-			-- UNDO
-			{
-				"<leader>u",
-				desc = "Toggle Undo Tree",
-				icon = { icon = "󰋚", color = "purple" },
-			},
-
-			-- DEBUGGER
-			{
-				"<leader>b",
-				group = "Debugger",
-				icon = { icon = "󰃤", color = "red" },
-			},
+			-- non leader motion and navigation groups
+			{ "g", group = "Goto / LSP" },
+			{ "[", group = "Previous" },
+			{ "]", group = "Next" },
+			{ "z", group = "Folds & Spelling" },
 		},
 	},
 }

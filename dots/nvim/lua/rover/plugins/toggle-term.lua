@@ -3,16 +3,13 @@ local last_compile_command
 
 local function default_compile_command()
 	local filename = vim.api.nvim_buf_get_name(0)
-
 	if filename == "" then
 		return ""
 	end
 
 	filename = vim.fn.fnamemodify(filename, ":p")
-
 	local file = vim.fn.shellescape(filename)
 	local output = vim.fn.shellescape(vim.fn.fnamemodify(filename, ":r"))
-
 	local ft = vim.bo.filetype
 
 	if ft == "c" then
@@ -49,7 +46,6 @@ local function get_compile_terminal()
 		end
 
 		local Terminal = require("toggleterm.terminal").Terminal
-
 		compile_terminal = Terminal:new({
 			hidden = true,
 			display_name = "Compile",
@@ -68,7 +64,6 @@ local function run_compile_command(command)
 	end
 
 	last_compile_command = command
-
 	local terminal = get_compile_terminal()
 
 	if not terminal:is_open() then
@@ -89,7 +84,6 @@ local function prompt_compile()
 		if not command or command:match("^%s*$") then
 			return
 		end
-
 		run_compile_command(command)
 	end)
 end
@@ -99,88 +93,57 @@ local function repeat_compile()
 		vim.notify("No previous compile command.", vim.log.levels.INFO)
 		return
 	end
-
 	run_compile_command(last_compile_command)
 end
 
 local function toggle_compile_terminal()
 	if not compile_terminal then
-		vim.notify("No compile terminal yet. Press <Space>oc first.", vim.log.levels.INFO)
+		vim.notify("No compile terminal yet. Press <Space>cc first.", vim.log.levels.INFO)
 		return
 	end
-
 	local terminal = get_compile_terminal()
 	terminal:toggle(12, "horizontal")
 end
 
 return {
 	"akinsho/toggleterm.nvim",
-
 	version = "*",
-
-	cmd = {
-		"ToggleTerm",
-		"ToggleTermSetName",
-	},
+	cmd = { "ToggleTerm", "ToggleTermSetName" },
 
 	keys = {
-		{
-			"<leader>ot",
-			"<cmd>ToggleTerm<CR>",
-			desc = "Toggle terminal",
-		},
-		{
-			"<leader>oT",
-			"<cmd>ToggleTerm direction=float<CR>",
-			desc = "Toggle floating terminal",
-		},
-		{
-			"<leader>oc",
-			prompt_compile,
-			desc = "Run compile command",
-		},
-		{
-			"<leader>oR",
-			repeat_compile,
-			desc = "Repeat compile command",
-		},
-		{
-			"<leader>oC",
-			toggle_compile_terminal,
-			desc = "Toggle compile output",
-		},
+		-- Terminal
+		{ "<leader>tt", "<cmd>ToggleTerm<CR>", desc = "Toggle horizontal terminal" },
+		{ "<leader>tf", "<cmd>ToggleTerm direction=float<CR>", desc = "Toggle floating terminal" },
+		{ "<leader>tv", "<cmd>ToggleTerm direction=vertical size=60<CR>", desc = "Toggle vertical terminal" },
+
+		-- Code Compile & Run
+		{ "<leader>cc", prompt_compile, desc = "Compile & run" },
+		{ "<leader>c.", repeat_compile, desc = "Repeat last compile" },
+		{ "<leader>cC", toggle_compile_terminal, desc = "Toggle compile output" },
 	},
 
 	opts = {
 		size = 15,
 		direction = "horizontal",
-
 		start_in_insert = true,
 		insert_mappings = true,
 		terminal_mappings = true,
-
 		persist_size = true,
 		persist_mode = true,
 		close_on_exit = true,
-
 		shade_terminals = false,
 		auto_scroll = true,
-
 		float_opts = {
 			border = "rounded",
-
 			width = function()
 				return math.floor(vim.o.columns * 0.85)
 			end,
-
 			height = function()
 				return math.floor(vim.o.lines * 0.80)
 			end,
-
 			winblend = 0,
 			title_pos = "center",
 		},
-
 		on_open = function(term)
 			vim.keymap.set("t", "<C-g>", [[<C-\><C-n>]], {
 				buffer = term.bufnr,
