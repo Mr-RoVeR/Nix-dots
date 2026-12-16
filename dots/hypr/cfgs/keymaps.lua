@@ -13,7 +13,7 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + Tab", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({ action = "toggle" }))
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/waylaunch.sh"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("$HOME/.config/eww/launch.sh"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/awww.sh"))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("hyprpicker -a"))
 
@@ -87,7 +87,7 @@ hl.bind("XF86Calculator", hl.dsp.exec_cmd("rofi -show calc -theme ~/.config/rofi
 hl.bind("SUPER + Period", hl.dsp.exec_cmd("rofi -show emoji -theme ~/.config/rofi/style.rasi"))
 
 -- External Monitor
-hl.bind(mainMod .." + SUPER + P", hl.dsp.exec_cmd("nwg-displays"))
+hl.bind(mainMod .. " + SUPER + P", hl.dsp.exec_cmd("nwg-displays"))
 hl.bind("SUPER + H", hl.dsp.exec_cmd("hyprctl dispatch focusmonitor l"))
 hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprctl dispatch focusmonitor r"))
 hl.bind("SUPER + SHIFT + H", hl.dsp.exec_cmd("hyprctl dispatch movewindow mon:l"))
