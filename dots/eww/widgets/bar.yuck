@@ -1,0 +1,117 @@
+(defwindow bar
+  :monitor 0
+  :windowtype "dock"
+  :stacking "fg"
+  :exclusive true
+  :focusable false
+  :geometry (geometry
+    :x "0%"
+    :y "8px"
+    :width "99%"
+    :height "44px"
+    :anchor "top center")
+  (centerbox :class "bar-container" :orientation "h"
+    (bar_left)
+    (bar_center)
+    (bar_right)))
+
+(defwidget bar_left []
+  (box :orientation "h" :space-evenly false :halign "start" :spacing 8
+    (button :class "pill launcher-btn"
+            :tooltip "App Launcher (Rofi)"
+            :onclick "$HOME/nixos-config/dots/rofi/launcher.sh drun &"
+            :onrightclick "$HOME/nixos-config/dots/rofi/launcher.sh run &"
+      (label :text ""))
+
+    (box :class "pill workspaces" :orientation "h" :space-evenly false :spacing 4
+      (for ws in workspaces
+        (button :class "ws-btn ${ws.active ? 'active' : ''} ${ws.occupied ? 'occupied' : 'empty'}"
+                :onclick "hyprctl dispatch workspace ${ws.id}"
+          (label :text "${ws.active ? '󱓻' : ws.id}"))))
+
+    (box :class "pill window-pill" :visible {active_window != ""}
+      (label :class "window-title" :limit-width 36 :text active_window))))
+
+(defwidget bar_center []
+  (box :orientation "h" :space-evenly false :halign "center"
+    (button :class "pill clock-pill"
+            :tooltip "Click for Calendar & NixOS Snapshot"
+            :onclick "scripts/menu.sh toggle calendar_menu"
+      (box :orientation "h" :space-evenly false :spacing 8
+        (label :class "clock-icon" :text "󰥔")
+        (label :class "clock-time" :text clock_time)
+        (label :class "clock-sep" :text "·")
+        (label :class "clock-date" :text clock_date)))))
+
+(defwidget bar_right []
+  (box :orientation "h" :space-evenly false :halign "end" :spacing 8
+
+    (eventbox :onhover "eww update rev_hw=true"
+              :onhoverlost "eww update rev_hw=false"
+      (button :class "pill hw-pill"
+              :tooltip "Click to open btop"
+              :onclick "kitty --class kitty-btop -e btop &"
+        (box :orientation "h" :space-evenly false :spacing 9
+          (revealer :transition "slideleft" :reveal rev_hw :duration "260ms"
+            (box :orientation "h" :space-evenly false :spacing 10 :class "rev-pad"
+              (label :class "disk-lbl" :text "󰋊 ${disk_usage}%")
+              (label :class "temp-lbl" :text " ${temp_c}°C")))
+          (label :class "cpu-lbl" :text " ${cpu_usage}%")
+          (label :class "ram-lbl" :text " ${ram_usage}%"))))
+
+    (eventbox :onhover "eww update rev_bri=true"
+              :onhoverlost "eww update rev_bri=false"
+              :onscroll "if [ '{}' = 'up' ]; then brightnessctl set +5%; else brightnessctl set 5%-; fi && eww update brightness=$(scripts/sysinfo.sh brightness)"
+      (box :class "pill slider-pill" :orientation "h" :space-evenly false :spacing 6
+        (revealer :transition "slideleft" :reveal rev_bri :duration "240ms"
+          (scale :class "bar-scale gold-scale" :min 5 :max 100 :value brightness
+                 :onchange "brightnessctl set {}% && eww update brightness={}"))
+        (label :class "bri-lbl" :text "󰃠 ${brightness}%")))
+
+    (eventbox :onhover "eww update rev_vol=true"
+              :onhoverlost "eww update rev_vol=false"
+              :onscroll "if [ '{}' = 'up' ]; then wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+; else wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-; fi"
+      (box :class "pill slider-pill" :orientation "h" :space-evenly false :spacing 6
+        (revealer :transition "slideleft" :reveal rev_vol :duration "240ms"
+          (scale :class "bar-scale rose-scale" :min 0 :max 100 :value {volume.percent}
+                 :onchange "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ {}%"))
+        (button :class "vol-btn ${volume.muted ? 'muted' : ''}"
+                :tooltip "Click: Mute · Right-click: pavucontrol"
+                :onclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+                :onrightclick "pavucontrol &"
+          (label :text "${volume.icon} ${volume.muted ? 'Mute' : '${volume.percent}%'}"))))
+
+    (eventbox :onhover "eww update rev_net=true"
+              :onhoverlost "eww update rev_net=false"
+      (button :class "pill net-pill ${network.connected ? 'connected' : 'disconnected'}"
+              :tooltip "Click: nmtui · Right-click: Toggle Wi-Fi"
+              :onclick "kitty -e nmtui &"
+              :onrightclick "scripts/sysinfo.sh toggle-wifi"
+        (box :orientation "h" :space-evenly false :spacing 6
+          (label :text "${network.icon}")
+          (revealer :transition "slideright" :reveal rev_net :duration "240ms"
+            (label :class "net-ssid" :limit-width 14 :text "${network.ssid}")))))
+
+    (eventbox :onhover "eww update rev_bat=true"
+              :onhoverlost "eww update rev_bat=false"
+      (box :class "pill bat-pill ${battery.class}" :orientation "h" :space-evenly false :spacing 6
+        (label :text "${battery.icon} ${battery.percent}%")
+        (revealer :transition "slideright" :reveal rev_bat :duration "240ms"
+          (label :class "bat-watt" :text "· ${battery.power}"))))
+
+    (button :class "pill notif-btn ${notif.dnd ? 'dnd' : ''} ${notif.count > 0 ? 'has-notif' : ''}"
+            :tooltip "Dunst (Left: Pop History · Right: DND · Middle: Clear)"
+            :onclick "scripts/notify.sh pop"
+            :onrightclick "scripts/notify.sh toggle-dnd"
+            :onmiddleclick "scripts/notify.sh clear"
+      (label :text "${notif.icon}${notif.count > 0 ? ' ${notif.count}' : ''}"))
+
+    (button :class "pill dash-btn"
+            :tooltip "Control Center"
+            :onclick "scripts/menu.sh toggle control_center"
+      (label :text "󰕮"))
+
+    (button :class "pill power-btn"
+            :tooltip "Power Menu"
+            :onclick "scripts/menu.sh toggle power_menu"
+      (label :text "⏻"))))

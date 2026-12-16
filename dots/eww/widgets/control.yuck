@@ -1,0 +1,94 @@
+(defwindow control_center
+  :monitor 0
+  :windowtype "normal"
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :geometry (geometry
+    :x "12px"
+    :y "60px"
+    :width "360px"
+    :anchor "top right")
+  (box :class "popup-card" :orientation "v" :space-evenly false :spacing 12
+    (box :class "card-section sys-header" :orientation "h" :space-evenly false :spacing 12
+      (label :class "nix-glyph" :text "")
+      (box :orientation "v" :space-evenly false :valign "center" :hexpand true
+        (label :class "sys-title" :halign "start" :text "${host_info.user}@nixos")
+        (label :class "sys-sub" :halign "start" :text "Gen ${host_info.gen} · ${host_info.kernel} · up ${host_info.uptime}"))
+      (button :class "close-btn" :onclick "scripts/menu.sh close" (label :text "󰅖")))
+
+    (button :class "card-section rings-card" :tooltip "Click to open btop"
+            :onclick "scripts/menu.sh close && kitty --class kitty-btop -e btop &"
+      (box :orientation "h" :space-evenly true :spacing 10
+        (ring_stat :val cpu_usage  :lbl "CPU"  :icon "" :cls "foam")
+        (ring_stat :val ram_usage  :lbl "RAM"  :icon "" :cls "iris")
+        (ring_stat :val disk_usage :lbl "Disk" :icon "󰋊" :cls "gold")))
+
+    (box :class "card-section" :orientation "v" :space-evenly false :spacing 10
+      (box :orientation "h" :space-evenly false :spacing 10
+        (button :class "slider-icon rose" :onclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+          (label :text "${volume.icon}"))
+        (scale :class "rp-scale rose-scale" :hexpand true :min 0 :max 100 :value {volume.percent}
+               :onchange "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ {}%")
+        (label :class "slider-val" :text "${volume.percent}%"))
+
+      (box :orientation "h" :space-evenly false :spacing 10
+        (label :class "slider-icon gold" :text "󰃠")
+        (scale :class "rp-scale gold-scale" :hexpand true :min 5 :max 100 :value brightness
+               :onchange "brightnessctl set {}% && eww update brightness={}")
+        (label :class "slider-val" :text "${brightness}%")))
+
+    (box :orientation "v" :space-evenly false :spacing 8
+      (box :orientation "h" :space-evenly true :spacing 8
+        (button :class "tile ${network.connected ? 'active-foam' : ''}"
+                :tooltip "Left: nmtui · Right: Toggle Wi-Fi"
+                :onclick "scripts/menu.sh close && kitty -e nmtui &"
+                :onrightclick "scripts/sysinfo.sh toggle-wifi"
+          (box :orientation "h" :space-evenly false :spacing 7 :halign "center"
+            (label :text "${network.icon}")
+            (label :limit-width 11 :text "${network.ssid}")))
+        (button :class "tile active-iris"
+                :tooltip "Left: blueman · Right: Toggle Bluetooth"
+                :onclick "scripts/menu.sh close && blueman-manager &"
+                :onrightclick "$HOME/.config/hypr/scripts/toggle_bluetooth.sh &"
+          (box :orientation "h" :space-evenly false :spacing 7 :halign "center"
+            (label :text "󰂯")
+            (label :text "Bluetooth"))))
+
+      (box :orientation "h" :space-evenly true :spacing 8
+        (button :class "tile active-rose"
+                :tooltip "Click to cycle power profile"
+                :onclick "scripts/sysinfo.sh cycle-profile"
+          (box :orientation "h" :space-evenly false :spacing 7 :halign "center"
+            (label :text "${power_prof.icon}")
+            (label :text "${power_prof.profile}")))
+        (button :class "tile"
+                :tooltip "Toggle Microphone Mute"
+                :onclick "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+          (box :orientation "h" :space-evenly false :spacing 7 :halign "center"
+            (label :text "󰍬")
+            (label :text "Mic Mute")))))
+
+    (box :orientation "h" :space-evenly true :spacing 8
+      (button :class "action-chip" :tooltip "Region Screenshot"
+              :onclick "scripts/menu.sh close && scripts/sysinfo.sh screenshot &"
+        (label :text "󰄀"))
+      (button :class "action-chip" :tooltip "Clipboard History"
+              :onclick "scripts/menu.sh close && scripts/sysinfo.sh clipboard &"
+        (label :text "󰅌"))
+      (button :class "action-chip" :tooltip "Color Picker (hyprpicker)"
+              :onclick "scripts/menu.sh close && sleep 0.2 && hyprpicker -a &"
+        (label :text ""))
+      (button :class "action-chip ${notif.dnd ? 'active' : ''}" :tooltip "Do Not Disturb (Dunst)"
+              :onclick "scripts/notify.sh toggle-dnd"
+        (label :text "󰂛")))
+
+    (box :class "card-section ctrl-footer" :orientation "h" :space-evenly true
+      (label :class "cal-stat gold" :text " ${temp_c}°C")
+      (label :class "cal-stat foam" :text "${battery.icon} ${battery.percent}% (${battery.power})"))))
+
+(defwidget ring_stat [val lbl icon cls]
+  (box :orientation "v" :space-evenly false :spacing 5 :halign "center"
+    (circular-progress :class "ring ${cls}" :value val :thickness 6 :start-at 75
+      (label :class "ring-icon ${cls}" :text icon))
+    (label :class "ring-lbl" :text "${lbl} ${val}%")))

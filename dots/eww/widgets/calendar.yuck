@@ -1,0 +1,23 @@
+(defwindow calendar_menu
+  :monitor 0
+  :windowtype "normal"
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :geometry (geometry
+    :x "0%"
+    :y "60px"
+    :width "330px"
+    :anchor "top center")
+  (box :class "popup-card" :orientation "v" :space-evenly false :spacing 12
+    (box :class "cal-header" :orientation "v" :space-evenly false :spacing 2
+      (label :class "cal-big-time" :text clock_time)
+      (label :class "cal-big-date" :text clock_full))
+
+    (box :class "card-section"
+      (calendar :class "rp-calendar" :show-day-names true :show-heading true))
+
+    (box :class "card-section cal-footer" :orientation "h" :space-evenly true
+      (label :class "cal-stat foam" :text " Gen ${host_info.gen}")
+      (label :class "cal-stat iris" :text "󰔟 ${host_info.uptime}")
+      (label :class "cal-stat gold" :text "󱐋 ${battery.power}"))))

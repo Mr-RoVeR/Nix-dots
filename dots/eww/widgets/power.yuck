@@ -1,0 +1,28 @@
+(defwindow power_menu
+  :monitor 0
+  :windowtype "normal"
+  :stacking "overlay"
+  :exclusive false
+  :focusable true
+  :geometry (geometry
+    :x "0%"
+    :y "0%"
+    :width "520px"
+    :anchor "center")
+  (box :class "popup-card power-overlay" :orientation "v" :space-evenly false :spacing 16
+    (box :orientation "h" :space-evenly false
+      (label :class "power-heading" :halign "start" :hexpand true :text "Power Options")
+      (button :class "close-btn" :onclick "scripts/menu.sh close" (label :text "󰅖")))
+
+    (box :orientation "h" :space-evenly true :spacing 10
+      (power_tile :icon "󰌾" :lbl "Lock"     :cls "iris" :cmd "scripts/menu.sh close && (hyprlock || loginctl lock-session)")
+      (power_tile :icon "󰤄" :lbl "Suspend"  :cls "foam" :cmd "scripts/menu.sh close && systemctl suspend")
+      (power_tile :icon "󰍃" :lbl "Logout"   :cls "gold" :cmd "scripts/menu.sh close && hyprctl dispatch exit")
+      (power_tile :icon "󰜉" :lbl "Reboot"   :cls "rose" :cmd "scripts/menu.sh close && systemctl reboot")
+      (power_tile :icon "⏻" :lbl "Shutdown" :cls "love" :cmd "scripts/menu.sh close && systemctl poweroff"))))
+
+(defwidget power_tile [icon lbl cls cmd]
+  (button :class "power-tile ${cls}" :onclick cmd
+    (box :orientation "v" :space-evenly false :spacing 8 :halign "center" :valign "center"
+      (label :class "power-tile-icon" :text icon)
+      (label :class "power-tile-lbl" :text lbl))))

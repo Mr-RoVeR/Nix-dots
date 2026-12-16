@@ -1,0 +1,607 @@
+$base: #191724;
+$surface: #1f1d2e;
+$overlay: #26233a;
+$hl-low: #21202e;
+$hl-med: #403d52;
+$hl-high: #524f67;
+
+$muted: #6e6a86;
+$subtle: #908caa;
+$text: #e0def4;
+
+$love: #eb6f92;
+$gold: #f6c177;
+$rose: #ebbcba;
+$pine: #31748f;
+$foam: #9ccfd8;
+$iris: #c4a7e7;
+
+* {
+  all: unset;
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: $text;
+}
+
+.bar-container {
+  background: transparent;
+}
+
+.pill {
+  background-color: rgba($base, 0.92);
+  border: 1px solid rgba($hl-med, 0.85);
+  border-radius: 14px;
+  padding: 0 14px;
+  transition: all 160ms ease-out;
+}
+
+.launcher-btn {
+  font-size: 19px;
+  padding: 0 16px 0 14px;
+  color: $iris;
+  border-color: rgba($iris, 0.45);
+
+  &:hover {
+    background-image: linear-gradient(135deg, $iris, $rose);
+    border-color: $rose;
+    color: $base;
+  }
+}
+
+.workspaces {
+  padding: 0 6px;
+}
+
+.ws-btn {
+  margin: 5px 1px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: $subtle;
+  transition: all 160ms ease-out;
+
+  &.empty {
+    color: $muted;
+  }
+
+  &.occupied {
+    color: $text;
+  }
+
+  &:hover {
+    background-color: $overlay;
+    color: $text;
+  }
+
+  &.active {
+    padding: 0 16px;
+    background-image: linear-gradient(135deg, $rose, $iris);
+    color: $base;
+    font-weight: 700;
+  }
+}
+
+.window-pill {
+  padding: 0 15px;
+
+  .window-title {
+    color: $subtle;
+    font-weight: 500;
+  }
+}
+
+.clock-pill {
+  padding: 0 18px;
+  border-color: rgba($rose, 0.45);
+
+  &:hover {
+    background-color: $overlay;
+    border-color: $rose;
+  }
+
+  .clock-icon {
+    color: $rose;
+  }
+
+  .clock-time {
+    color: $text;
+    font-weight: 700;
+  }
+
+  .clock-sep {
+    color: $muted;
+  }
+
+  .clock-date {
+    color: $subtle;
+  }
+}
+
+.hw-pill {
+  &:hover {
+    background-color: $overlay;
+    border-color: $iris;
+  }
+
+  .rev-pad {
+    padding-right: 4px;
+  }
+
+  .cpu-lbl {
+    color: $foam;
+  }
+
+  .ram-lbl {
+    color: $iris;
+  }
+
+  .temp-lbl {
+    color: $gold;
+  }
+
+  .disk-lbl {
+    color: $subtle;
+  }
+}
+
+.slider-pill {
+  padding: 0 13px;
+
+  &:hover {
+    background-color: $overlay;
+    border-color: $hl-high;
+  }
+
+  .bri-lbl {
+    color: $gold;
+  }
+
+  .vol-btn {
+    color: $rose;
+
+    &.muted {
+      color: $love;
+    }
+  }
+}
+
+.bar-scale {
+  min-width: 82px;
+  margin-right: 4px;
+
+  trough {
+    background-color: $surface;
+    border-radius: 99px;
+    min-height: 6px;
+  }
+}
+
+.net-pill {
+  color: $foam;
+
+  &:hover {
+    background-color: $overlay;
+    border-color: $foam;
+  }
+
+  .net-ssid {
+    color: $text;
+    font-size: 13px;
+  }
+
+  &.disconnected {
+    color: $love;
+    border-color: rgba($love, 0.45);
+
+    .net-ssid {
+      color: $love;
+    }
+  }
+}
+
+.bat-pill {
+  padding: 0 14px;
+
+  .bat-watt {
+    color: $subtle;
+    font-size: 12.5px;
+  }
+
+  &.good {
+    color: $foam;
+    border-color: rgba($foam, 0.45);
+  }
+
+  &.mid {
+    color: $iris;
+    border-color: rgba($iris, 0.45);
+  }
+
+  &.warning {
+    color: $gold;
+    border-color: rgba($gold, 0.55);
+    background-color: rgba($gold, 0.12);
+  }
+
+  &.critical {
+    color: $base;
+    background-color: $love;
+    border-color: $love;
+  }
+
+  &.charging {
+    color: $iris;
+    border-color: rgba($iris, 0.55);
+  }
+}
+
+.notif-btn {
+  color: $subtle;
+
+  &:hover {
+    background-color: $overlay;
+    border-color: $gold;
+    color: $gold;
+  }
+
+  &.has-notif {
+    color: $gold;
+    border-color: rgba($gold, 0.50);
+  }
+
+  &.dnd {
+    color: $muted;
+  }
+}
+
+.dash-btn {
+  font-size: 16px;
+  color: $iris;
+
+  &:hover {
+    background-color: $overlay;
+    border-color: $iris;
+  }
+}
+
+.power-btn {
+  font-size: 16px;
+  color: $love;
+  border-color: rgba($love, 0.45);
+
+  &:hover {
+    background-color: $love;
+    border-color: $love;
+    color: $base;
+  }
+}
+
+.popup-card {
+  background-color: rgba($base, 0.96);
+  border: 1px solid $hl-med;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.card-section {
+  background-color: $surface;
+  border: 1px solid $hl-low;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.close-btn {
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: $muted;
+
+  &:hover {
+    background-color: $overlay;
+    color: $love;
+  }
+}
+
+.rp-scale trough {
+  background-color: $overlay;
+  border-radius: 99px;
+  min-height: 8px;
+}
+
+.rose-scale highlight {
+  background-image: linear-gradient(to right, $rose, $iris);
+  border-radius: 99px;
+}
+
+.gold-scale highlight {
+  background-image: linear-gradient(to right, $gold, $rose);
+  border-radius: 99px;
+}
+
+.cal-header {
+  padding: 4px 0;
+}
+
+.cal-big-time {
+  font-size: 32px;
+  font-weight: 700;
+  color: $rose;
+}
+
+.cal-big-date {
+  font-size: 13px;
+  color: $subtle;
+}
+
+.rp-calendar {
+  padding: 4px;
+  color: $text;
+
+  &:selected {
+    background-color: $rose;
+    color: $base;
+    border-radius: 8px;
+  }
+
+  &.header {
+    color: $foam;
+    font-weight: 700;
+  }
+
+  &.button {
+    color: $iris;
+
+    &:hover {
+      color: $rose;
+    }
+  }
+
+  &.highlight {
+    color: $iris;
+    font-weight: 700;
+  }
+
+  &:indeterminate {
+    color: $muted;
+  }
+}
+
+.cal-footer,
+.ctrl-footer {
+  padding: 9px 12px;
+}
+
+.cal-stat {
+  font-size: 12.5px;
+
+  &.foam {
+    color: $foam;
+  }
+
+  &.iris {
+    color: $iris;
+  }
+
+  &.gold {
+    color: $gold;
+  }
+}
+
+.nix-glyph {
+  font-size: 30px;
+  color: $iris;
+}
+
+.sys-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: $rose;
+}
+
+.sys-sub {
+  font-size: 11.5px;
+  color: $subtle;
+}
+
+.rings-card:hover {
+  background-color: $overlay;
+  border-color: $hl-med;
+}
+
+.ring {
+  min-width: 60px;
+  min-height: 60px;
+  background-color: $overlay;
+
+  &.foam {
+    color: $foam;
+  }
+
+  &.iris {
+    color: $iris;
+  }
+
+  &.gold {
+    color: $gold;
+  }
+}
+
+.ring-icon {
+  font-size: 17px;
+
+  &.foam {
+    color: $foam;
+  }
+
+  &.iris {
+    color: $iris;
+  }
+
+  &.gold {
+    color: $gold;
+  }
+}
+
+.ring-lbl {
+  font-size: 11.5px;
+  color: $subtle;
+}
+
+.slider-icon {
+  font-size: 17px;
+  min-width: 24px;
+
+  &.rose {
+    color: $rose;
+  }
+
+  &.gold {
+    color: $gold;
+  }
+}
+
+.slider-val {
+  min-width: 38px;
+  font-size: 12.5px;
+  color: $subtle;
+}
+
+.tile {
+  background-color: $surface;
+  border: 1px solid $hl-med;
+  border-radius: 12px;
+  padding: 10px 8px;
+  color: $subtle;
+  transition: all 150ms ease;
+
+  &:hover {
+    background-color: $overlay;
+    color: $text;
+  }
+
+  &.active-foam {
+    border-color: rgba($foam, 0.55);
+    color: $foam;
+  }
+
+  &.active-iris {
+    border-color: rgba($iris, 0.55);
+    color: $iris;
+  }
+
+  &.active-rose {
+    border-color: rgba($rose, 0.55);
+    color: $rose;
+  }
+}
+
+.action-chip {
+  background-color: $surface;
+  border: 1px solid $hl-med;
+  border-radius: 12px;
+  padding: 9px 0;
+  font-size: 16px;
+  color: $subtle;
+  transition: all 150ms ease;
+
+  &:hover {
+    background-color: $overlay;
+    border-color: $rose;
+    color: $rose;
+  }
+
+  &.active {
+    background-color: rgba($love, 0.16);
+    border-color: $love;
+    color: $love;
+  }
+}
+
+.power-overlay {
+  padding: 20px;
+}
+
+.power-heading {
+  font-size: 16px;
+  font-weight: 700;
+  color: $rose;
+}
+
+.power-tile {
+  background-color: $surface;
+  border: 1px solid $hl-med;
+  border-radius: 14px;
+  padding: 18px 8px;
+  transition: all 150ms ease;
+
+  .power-tile-icon {
+    font-size: 26px;
+  }
+
+  .power-tile-lbl {
+    font-size: 12px;
+    color: $subtle;
+  }
+
+  &.iris {
+    .power-tile-icon {
+      color: $iris;
+    }
+
+    &:hover {
+      background-color: $iris;
+      border-color: $iris;
+    }
+  }
+
+  &.foam {
+    .power-tile-icon {
+      color: $foam;
+    }
+
+    &:hover {
+      background-color: $foam;
+      border-color: $foam;
+    }
+  }
+
+  &.gold {
+    .power-tile-icon {
+      color: $gold;
+    }
+
+    &:hover {
+      background-color: $gold;
+      border-color: $gold;
+    }
+  }
+
+  &.rose {
+    .power-tile-icon {
+      color: $rose;
+    }
+
+    &:hover {
+      background-color: $rose;
+      border-color: $rose;
+    }
+  }
+
+  &.love {
+    .power-tile-icon {
+      color: $love;
+    }
+
+    &:hover {
+      background-color: $love;
+      border-color: $love;
+    }
+  }
+
+  &:hover {
+
+    .power-tile-icon,
+    .power-tile-lbl {
+      color: $base;
+    }
+  }
+}
