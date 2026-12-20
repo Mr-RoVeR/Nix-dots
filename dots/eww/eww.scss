@@ -19,7 +19,7 @@ $iris: #c4a7e7;
 * {
   all: unset;
   font-family: "JetBrainsMono Nerd Font", sans-serif;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 600;
   color: $text;
 }
@@ -233,6 +233,11 @@ $iris: #c4a7e7;
     color: $iris;
     border-color: rgba($iris, 0.55);
   }
+
+  &.unavailable {
+    color: $muted;
+    border-color: rgba($muted, 0.45);
+  }
 }
 
 .notif-btn {
@@ -426,7 +431,8 @@ $iris: #c4a7e7;
 }
 
 .ring-icon {
-  font-size: 17px;
+  font-size: 18px;
+  padding: 16px;
 
   &.foam {
     color: $foam;
@@ -602,6 +608,59 @@ $iris: #c4a7e7;
     .power-tile-icon,
     .power-tile-lbl {
       color: $base;
+    }
+  }
+}
+
+.tile.active-love {
+  background-color: rgba($love, 0.14);
+  border-color: rgba($love, 0.6);
+  color: $love;
+}
+
+.tray {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.tray>widget {
+  background-color: rgba($base, 0.92);
+  border: 1px solid rgba($hl-med, 0.85);
+  border-radius: 14px;
+  min-width: 20px;
+  padding: 0 12px;
+  transition: all 160ms ease-out;
+
+  image {
+    margin: 0 4px;
+  }
+
+  &:hover {
+    background-color: $overlay;
+    border-color: $hl-high;
+  }
+}
+
+menu {
+  padding: 6px;
+  border-radius: 12px;
+  background-color: $base;
+  border: 1px solid $hl-med;
+  color: $text;
+
+  menuitem {
+    padding: 5px 10px;
+    border-radius: 8px;
+    color: $text;
+
+    &:hover {
+      background-color: $overlay;
+      color: $rose;
+    }
+
+    &:disabled {
+      color: $muted;
     }
   }
 }

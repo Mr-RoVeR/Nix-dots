@@ -3,7 +3,7 @@
   :windowtype "normal"
   :stacking "overlay"
   :exclusive false
-  :focusable true
+  :focusable "ondemand"
   :geometry (geometry
     :x "0%"
     :y "0%"
@@ -17,7 +17,7 @@
     (box :orientation "h" :space-evenly true :spacing 10
       (power_tile :icon "󰌾" :lbl "Lock"     :cls "iris" :cmd "scripts/menu.sh close && (hyprlock || loginctl lock-session)")
       (power_tile :icon "󰤄" :lbl "Suspend"  :cls "foam" :cmd "scripts/menu.sh close && systemctl suspend")
-      (power_tile :icon "󰍃" :lbl "Logout"   :cls "gold" :cmd "scripts/menu.sh close && hyprctl dispatch exit")
+      (power_tile :icon "󰍃" :lbl "Logout"   :cls "gold" :cmd "scripts/menu.sh close && hyprctl dispatch 'hl.dsp.exit()'")
       (power_tile :icon "󰜉" :lbl "Reboot"   :cls "rose" :cmd "scripts/menu.sh close && systemctl reboot")
       (power_tile :icon "⏻" :lbl "Shutdown" :cls "love" :cmd "scripts/menu.sh close && systemctl poweroff"))))
 

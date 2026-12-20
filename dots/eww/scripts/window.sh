@@ -2,24 +2,37 @@
 set -uo pipefail
 
 emit() {
-    local title
-    title="$(hyprctl activewindow -j 2>/dev/null | jq -r '.title // ""')"
-    if [ -z "$title" ] || [ "$title" = "null" ]; then
-        echo ""
-    else
-        echo "$title"
-    fi
+    local app
+    app="$(hyprctl activewindow -j 2>/dev/null | jq -r '(.class | select(. != null and . != "")) // .initialClass // ""' 2>/dev/null || true)"
+    [[ "$app" == "null" ]] && app=""
+    printf '%s\n' "$app"
 }
 
 emit
 
-SOCK="${XDG_RUNTIME_DIR}/hypr/${HYPRLAND_INSTANCE_SIGNATURE}/.socket2.sock"
-if [ -S "$SOCK" ] && command -v socat >/dev/null 2>&1; then
-    socat -U - "UNIX-CONNECT:${SOCK}" | while read -r line; do
-        case "$line" in
-            activewindow*|closewindow*)
-                emit
-                ;;
-        esac
+if [[ -n "${XDG_RUNTIME_DIR:-}" && -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
+    socket="$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock"
+else
+    socket=""
+fi
+
+if [[ -n "$socket" ]] && command -v socat >/dev/null 2>&1; then
+    while true; do
+        if [[ -S "$socket" ]]; then
+            socat -U - "UNIX-CONNECT:$socket" 2>/dev/null |
+                while IFS= read -r event; do
+                    case "$event" in
+                        activewindow\>*|activewindowv2\>*|closewindow\>*|focusedmon\>*|focusedmonv2\>*|windowtitle\>*|windowtitlev2\>*)
+                            emit
+                            ;;
+                    esac
+                done
+        fi
+        sleep 2
+        emit
+    done
+else
+    while sleep 2; do
+        emit
     done
 fi

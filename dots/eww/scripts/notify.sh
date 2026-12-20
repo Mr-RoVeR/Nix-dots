@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
+EWW_CFG="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+
 emit_status() {
     if ! command -v dunstctl >/dev/null 2>&1; then
         echo '{"count":0,"dnd":false,"icon":"󰂚"}'
@@ -29,19 +31,19 @@ case "${1:-status}" in
     toggle-dnd)
         if command -v dunstctl >/dev/null 2>&1; then
             dunstctl set-paused toggle
-            eww update notif="$(emit_status)"
+            eww --config "$EWW_CFG" update notif="$(emit_status)"
         fi
         ;;
     pop)
         if command -v dunstctl >/dev/null 2>&1; then
             dunstctl history-pop
-            eww update notif="$(emit_status)"
+            eww --config "$EWW_CFG" update notif="$(emit_status)"
         fi
         ;;
     clear)
         if command -v dunstctl >/dev/null 2>&1; then
             dunstctl close-all
-            eww update notif="$(emit_status)"
+            eww --config "$EWW_CFG" update notif="$(emit_status)"
         fi
         ;;
 esac

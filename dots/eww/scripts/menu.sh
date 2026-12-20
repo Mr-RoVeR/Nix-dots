@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
+EWW_CFG="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 MENUS=("calendar_menu" "control_center" "power_menu")
 
 close_all() {
-    for m in "${MENUS[@]}"; do
-        eww close "$m" 2>/dev/null || true
+    local menu
+    for menu in "${MENUS[@]}"; do
+        eww --config "$EWW_CFG" close "$menu" 2>/dev/null || true
     done
 }
 
@@ -16,11 +18,11 @@ case "${1:-}" in
     toggle)
         target="${2:-}"
         [ -z "$target" ] && exit 1
-        if eww active-windows | grep -q "$target"; then
-            eww close "$target"
+        if eww --config "$EWW_CFG" active-windows 2>/dev/null | grep -q "$target"; then
+            eww --config "$EWW_CFG" close "$target"
         else
             close_all
-            eww open "$target"
+            eww --config "$EWW_CFG" open "$target"
         fi
         ;;
 esac
