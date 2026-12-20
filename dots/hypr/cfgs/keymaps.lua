@@ -76,8 +76,16 @@ hl.bind(
 	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
 	{ locked = true, repeating = true }
 )
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -c backlight -e4 -n2 set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -c backlight -e4 -n2 set 5%-"), { locked = true, repeating = true })
+hl.bind(
+	"XF86MonBrightnessUp",
+	hl.dsp.exec_cmd("brightnessctl -c backlight -e4 -n2 set 5%+"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86MonBrightnessDown",
+	hl.dsp.exec_cmd("brightnessctl -c backlight -e4 -n2 set 5%-"),
+	{ locked = true, repeating = true }
+)
 
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
@@ -86,7 +94,6 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 hl.bind("XF86Calculator", hl.dsp.exec_cmd("rofi -show calc -theme ~/.config/rofi/style.rasi"), { locked = true })
 hl.bind("SUPER + Period", hl.dsp.exec_cmd("rofi -show emoji -theme ~/.config/rofi/style.rasi"))
 
--- External Monitor
 hl.bind(mainMod .. " + SUPER + P", hl.dsp.exec_cmd("nwg-displays"))
 hl.bind("SUPER + H", hl.dsp.focus({ monitor = "l" }))
 hl.bind("SUPER + L", hl.dsp.focus({ monitor = "r" }))

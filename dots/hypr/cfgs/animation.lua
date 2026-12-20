@@ -10,7 +10,6 @@ hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
 hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1 } } })
 hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
 
--- Active Animation settings
 hl.animation({ leaf = "global", enabled = true, speed = 2, bezier = "default" })
 hl.animation({ leaf = "border", enabled = true, speed = 5, bezier = "easeOutQuint" })
 
