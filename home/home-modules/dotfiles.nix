@@ -18,6 +18,7 @@ in
     "nvim".source = link "nvim";
     "nvim/init.lua".enable = lib.mkForce false;
     "mpv".source = link "mpv";
+    "eww".source = link "eww";
 
   };
 
