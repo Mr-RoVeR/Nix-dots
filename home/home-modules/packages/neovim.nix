@@ -43,10 +43,7 @@ in
     defaultEditor = true;
 
     extraPackages = with pkgs; [
-      # ==========================================
       # Language servers
-      # ==========================================
-
       lua-language-server
       nixd
       bash-language-server
@@ -62,9 +59,7 @@ in
       gopls
       clang-tools
 
-      # ==========================================
       # Language runtimes and compilers
-      # ==========================================
 
       python3
       nodejs
@@ -75,9 +70,7 @@ in
       cargo
       gnumake
 
-      # ==========================================
       # Linters and formatters
-      # ==========================================
 
       eslint_d
       pylint
@@ -90,17 +83,13 @@ in
       prettier
       rustfmt
 
-      # ==========================================
       # Debuggers
-      # ==========================================
 
       python3Packages.debugpy
       delve
       vscode-extensions.vadimcn.vscode-lldb.adapter
 
-      # ==========================================
       # Utilities
-      # ==========================================
 
       ripgrep
       fd
