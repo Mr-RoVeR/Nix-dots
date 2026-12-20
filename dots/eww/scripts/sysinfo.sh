@@ -52,8 +52,6 @@ get_profile() {
 set_profile() {
     local target="$1" tuned_target="$1"
 
-    # Prefer the supported Power Profiles API, but continue to the next
-    # backend if the command exists while its service is unavailable.
     if command -v powerprofilesctl >/dev/null 2>&1 &&
        powerprofilesctl set "$target" >/dev/null 2>&1; then
         return 0
@@ -78,8 +76,6 @@ get_nixos_generation() {
     local profile="${NIXOS_SYSTEM_PROFILE:-/nix/var/nix/profiles/system}"
     local target="" name="" generation="" current="" candidate="" resolved=""
 
-    # NixOS maintains a system-N-link for each system generation. The active
-    # system profile normally points directly at the current generation link.
     if [[ -L "$profile" ]]; then
         target="$(readlink -- "$profile" 2>/dev/null || true)"
         name="${target##*/}"
@@ -89,7 +85,6 @@ get_nixos_generation() {
         fi
     fi
 
-    # Fallback for installations where the profile link target is unusual.
     if command -v nix-env >/dev/null 2>&1 && [[ -e "$profile" ]]; then
         generation="$(nix-env --list-generations --profile "$profile" 2>/dev/null | awk '$NF == "(current)" { print $1; exit }')"
         if [[ "$generation" =~ ^[0-9]+$ ]]; then
@@ -98,8 +93,6 @@ get_nixos_generation() {
         fi
     fi
 
-    # Last resort: match /run/current-system against the retained generation
-    # links. This does not need nix-env and does not require root privileges.
     current="$(readlink -f /run/current-system 2>/dev/null || true)"
     if [[ -n "$current" ]]; then
         for candidate in "${profile%/*}"/system-*-link; do
@@ -157,7 +150,6 @@ case "${1:-}" in
     temp)
         temperature=""
 
-        # Prefer the CPU package sensor exposed by hwmon (e.g. Intel coretemp).
         for hwmon in /sys/class/hwmon/hwmon*; do
             [[ -r "$hwmon/name" ]] || continue
             sensor="$(<"$hwmon/name")"
@@ -177,7 +169,6 @@ case "${1:-}" in
             esac
         done
 
-        # Fall back to a matching thermal zone if hwmon did not expose a CPU sensor.
         if [[ -z "$temperature" ]]; then
             for zone in /sys/class/thermal/thermal_zone*; do
                 [[ -r "$zone/type" && -r "$zone/temp" ]] || continue

@@ -40,13 +40,10 @@ case "${1:-watch}" in
                             *"Event 'change' on sink "*|*"Event 'change' on server"*) emit ;;
                         esac
                     done
-                # Reconnect after PulseAudio/PipeWire restarts and refresh the
-                # value even if the subscription ended without an event.
                 sleep 1
                 emit
             done
         else
-            # Keep the listener useful when pactl exists but its server does not.
             while sleep 2; do
                 emit
             done

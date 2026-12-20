@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-# Keep the workspace state in one JSON value so Eww only redraws when it changes.
 get_active() {
     local active
     active="$(hyprctl activeworkspace -j 2>/dev/null | jq -r '.id // 1' 2>/dev/null || true)"
@@ -33,9 +32,6 @@ refresh_all() {
     render
 }
 
-# Fallback when the Hyprland event socket or socat is unavailable. Poll the
-# active workspace frequently, but refresh the more expensive occupancy list
-# only once per second.
 poll_once() {
     local next_active next_occupied changed=0
 
@@ -70,8 +66,6 @@ fi
 
 while true; do
     if [[ -n "$socket" && -S "$socket" ]] && command -v socat >/dev/null 2>&1; then
-        # Hyprland sends newline-delimited events. Read socket -> stdout and
-        # refresh only for events that can affect workspace state.
         socat -u "UNIX-CONNECT:$socket" - 2>/dev/null |
             while IFS= read -r event; do
                 case "$event" in
@@ -84,8 +78,6 @@ while true; do
                 esac
             done
 
-        # A compositor restart or socket disconnect returns here. Re-snapshot
-        # before reconnecting so the first rendered state cannot be stale.
         active="$(get_active)"
         occupied="$(get_occupied)"
         render
