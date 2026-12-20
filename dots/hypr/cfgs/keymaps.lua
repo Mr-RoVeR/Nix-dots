@@ -20,13 +20,13 @@ hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind(
 	"Print",
 	hl.dsp.exec_cmd(
-		'if area=$(slurp); then grim -g "$area" - | tee >(wl-copy) > ~/Pictures/Screenshots/Screenshot-$(date +%F_%T).png && dunstify "Screenshot of the region taken" -t 1000; fi'
+		'mkdir -p "$HOME/Pictures/Screenshots" && if area=$(slurp); then file="$HOME/Pictures/Screenshots/Screenshot-$(date +%F_%T).png"; grim -g "$area" - | tee "$file" | wl-copy && dunstify "Screenshot of the region taken" -t 1000; fi'
 	)
 )
 hl.bind(
 	mainMod .. " + SHIFT + Print",
 	hl.dsp.exec_cmd(
-		'grim - | wl-copy && wl-paste > ~/Pictures/Screenshots//Screenshot-$(date +%F_%T).png && dunstify "Screenshot of the whole screen taken" -t 1000'
+		'mkdir -p "$HOME/Pictures/Screenshots" && file="$HOME/Pictures/Screenshots/Screenshot-$(date +%F_%T).png" && grim - | tee "$file" | wl-copy && dunstify "Screenshot of the whole screen taken" -t 1000'
 	)
 )
 
@@ -76,8 +76,8 @@ hl.bind(
 	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
 	{ locked = true, repeating = true }
 )
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -c backlight -e4 -n2 set 5%+"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -c backlight -e4 -n2 set 5%-"), { locked = true, repeating = true })
 
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
@@ -88,7 +88,7 @@ hl.bind("SUPER + Period", hl.dsp.exec_cmd("rofi -show emoji -theme ~/.config/rof
 
 -- External Monitor
 hl.bind(mainMod .. " + SUPER + P", hl.dsp.exec_cmd("nwg-displays"))
-hl.bind("SUPER + H", hl.dsp.exec_cmd("hyprctl dispatch focusmonitor l"))
-hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprctl dispatch focusmonitor r"))
-hl.bind("SUPER + SHIFT + H", hl.dsp.exec_cmd("hyprctl dispatch movewindow mon:l"))
-hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("hyprctl dispatch movewindow mon:r"))
+hl.bind("SUPER + H", hl.dsp.focus({ monitor = "l" }))
+hl.bind("SUPER + L", hl.dsp.focus({ monitor = "r" }))
+hl.bind("SUPER + SHIFT + H", hl.dsp.window.move({ monitor = "l" }))
+hl.bind("SUPER + SHIFT + L", hl.dsp.window.move({ monitor = "r" }))

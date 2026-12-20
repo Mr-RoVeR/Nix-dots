@@ -1,6 +1,8 @@
 #!/run/current-system/sw/bin/env fish
 
-pkill -9 .waybar-wrapped
-sleep 2
+pkill -x .waybar-wrapped 2>/dev/null
+pkill -x waybar 2>/dev/null
+sleep 0.5
 
-waybar &
+waybar >/dev/null 2>&1 &
+disown
