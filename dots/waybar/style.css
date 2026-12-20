@@ -15,14 +15,6 @@
 @define-color iris      #cdb0f0;
 @define-color pine      #4b9dbd;
 
-@define-color bat100 @foam;
-@define-color bat85  mix(@foam, @iris, 0.5);
-@define-color bat70  @iris;
-@define-color bat55  mix(@iris, @rose, 0.5);
-@define-color bat40  @rose;
-@define-color bat30  @gold;
-@define-color bat20  mix(@gold, @love, 0.5);
-@define-color bat15  @love;
 
 * {
   border: none;
@@ -308,77 +300,17 @@ window#waybar.hidden {
 }
 
 #battery {
-  color: @bat100;
-  border-color: alpha(@bat100, 0.45);
-}
-
-#battery.lvl100 {
-  color: @bat100;
-  border-color: alpha(@bat100, 0.5);
-  background-image: linear-gradient(
-    to right,
-    alpha(@bat100, 0.22),
-    alpha(@bat85, 0.08)
-  );
-}
-
-#battery.lvl85 {
-  color: @bat85;
-  border-color: alpha(@bat85, 0.5);
-  background-image: linear-gradient(
-    to right,
-    alpha(@bat85, 0.22),
-    alpha(@bat70, 0.08)
-  );
-}
-
-#battery.lvl70 {
-  color: @bat70;
-  border-color: alpha(@bat70, 0.5);
-  background-image: linear-gradient(
-    to right,
-    alpha(@bat70, 0.22),
-    alpha(@bat55, 0.08)
-  );
-}
-
-#battery.lvl55 {
-  color: @bat55;
-  border-color: alpha(@bat55, 0.5);
-  background-image: linear-gradient(
-    to right,
-    alpha(@bat55, 0.22),
-    alpha(@bat40, 0.08)
-  );
-}
-
-#battery.lvl40 {
-  color: @bat40;
-  border-color: alpha(@bat40, 0.5);
-  background-image: linear-gradient(
-    to right,
-    alpha(@bat40, 0.22),
-    alpha(@bat30, 0.08)
-  );
+  color: @foam;
+  border-color: alpha(@foam, 0.45);
 }
 
 #battery.warning {
-  color: @bat30;
-  border-color: alpha(@bat30, 0.5);
+  color: @gold;
+  border-color: alpha(@gold, 0.5);
   background-image: linear-gradient(
     to right,
-    alpha(@bat30, 0.22),
-    alpha(@bat20, 0.08)
-  );
-}
-
-#battery.lvl20 {
-  color: @bat20;
-  border-color: alpha(@bat20, 0.5);
-  background-image: linear-gradient(
-    to right,
-    alpha(@bat20, 0.22),
-    alpha(@bat15, 0.08)
+    alpha(@gold, 0.22),
+    alpha(@love, 0.08)
   );
 }
 
@@ -401,6 +333,11 @@ window#waybar.hidden {
     alpha(@foam, 0.18),
     alpha(@foam, 0.04)
   );
+}
+
+#battery.unknown {
+  color: @muted;
+  border-color: alpha(@muted, 0.45);
 }
 
 #battery.critical:not(.charging) {

@@ -21,14 +21,6 @@
         "battery",
         "custom/power"
     ],
-    "wlr/taskbar": {
-        "format": "{icon}",
-        "on-click": "activate",
-        "on-click-right": "fullscreen",
-        "icon-theme": "WhiteSur",
-        "icon-size": 15,
-        "tooltip-format": "{title}"
-    },
     "hyprland/workspaces": {
         "on-click": "activate",
         "format": "{icon}",
@@ -82,7 +74,11 @@
         "interval": 5,
         "format": "  {}%",
         "on-click": "kitty --class kitty-btop -e btop",
-        "max-length": 10
+        "max-length": 10,
+        "states": {
+            "warning": 70,
+            "critical": 90
+        }
     },
     "backlight": {
         "device": "intel_backlight",
@@ -100,7 +96,6 @@
         "bat": "BAT0",
         "interval": 30,
         "states": {
-            "good": 95,
             "warning": 30,
             "critical": 15
         },
@@ -147,8 +142,7 @@
         "format": "{:%H:%M}"
     },
     "network": {
-        "interface": "wlp0s20f3",
-        "interval": 2,
+        "interval": 5,
         "format-wifi": "{icon}",
         "format-ethernet": "󰈀",
         "format-disconnected": "󰤮",
@@ -172,24 +166,21 @@
         "format-connected-battery": "󰂱",
         "tooltip": true,
         "tooltip-format": "Controller: {controller_alias}\nAddress: {controller_address}\nStatus: {status}",
-        "tooltip-format-connected": "Controller: {controller_alias}\nAddress: {controller_address}\nConnected: {device_alias} ({device_address})\nBattery: {device_battery_percentage}%",
+        "tooltip-format-connected": "Controller: {controller_alias}\nAddress: {controller_address}\nConnected: {device_alias} ({device_address})",
         "on-click": "blueman-manager",
-        "on-click-right": "$HOME/.config/hypr/scripts/toggle_bluetooth.sh"
+        "on-click-right": "sh -c 'if bluetoothctl show 2>/dev/null | grep -q \"Powered: yes\"; then bluetoothctl power off; else rfkill unblock bluetooth 2>/dev/null || true; bluetoothctl power on; fi'",
+        "tooltip-format-connected-battery": "Controller: {controller_alias}\nAddress: {controller_address}\nConnected: {device_alias} ({device_address})\nBattery: {device_battery_percentage}%"
     },
     "wireplumber": {
         "format": "{icon}{volume}%",
         "format-bluetooth": "󰂰 {volume}%",
         "format-muted": "󰝟 ",
-        "nospacing": 1,
         "tooltip-format": "{node_name}",
-        "format-icons": {
-            "headphone": "󰋋 ",
-            "default": [
-                " ",
-                " ",
-                " "
-            ]
-        },
+        "format-icons": [
+            " ",
+            " ",
+            " "
+        ],
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "on-click-right": "pavucontrol &",
         "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+",
