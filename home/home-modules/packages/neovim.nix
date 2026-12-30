@@ -29,7 +29,6 @@ let
     p.cpp
     p.rust
     p.go
-    p.svelte
     p.markdown
     p.markdown_inline
   ]);

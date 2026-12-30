@@ -4,6 +4,7 @@
     waybar
     eww
     yazi
+    fcitx5
     grim
     slurp
     aria2
@@ -11,16 +12,20 @@
     hypridle
     hyprpicker
     cliphist
-    libreoffice-fresh
+    libreoffice
     wl-clipboard
+    libnotify
     dunst
     thunar
-    iwd
     pavucontrol
+    playerctl
+    socat
+    satty
+    networkmanagerapplet
+    pulseaudio
     nwg-look
     nwg-bar
     kitty
     mpv
-
   ];
 }

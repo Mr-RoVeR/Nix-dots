@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 {
   gtk = {
     enable = true;
@@ -31,14 +31,14 @@
 
     gtk.enable = true;
     x11.enable = true;
-
   };
 
   qt = {
     enable = true;
     platformTheme.name = "gtk3";
-    style.name = "gtk3";
   };
+
+  services.hyprpolkitagent.enable = true;
 
   programs.rofi = {
     enable = true;

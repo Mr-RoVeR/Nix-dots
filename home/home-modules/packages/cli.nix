@@ -22,6 +22,7 @@
     tmux
     fd
     bat
-
+    fzf
+    btop
   ];
 }
