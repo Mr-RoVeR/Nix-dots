@@ -6,8 +6,6 @@ hl.env("XCURSOR_THEME", "catppuccin-latte-light-cursors")
 
 hl.env("GDK_BACKEND", "wayland,x11,*")
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
-hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
-hl.env("QT_STYLE_OVERRIDE", "kvantum")
 hl.env("QT_SCALE_FACTOR_ROUNDING_POLICY", "PassThrough")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 hl.env("SDL_VIDEODRIVER", "wayland,x11")

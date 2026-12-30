@@ -1,6 +1,6 @@
 local defaults = {
 	terminal = "kitty",
-	fileManager = "nautilus",
+	fileManager = "thunar",
 }
 
 return defaults

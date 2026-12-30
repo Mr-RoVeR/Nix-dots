@@ -1,21 +1,40 @@
-#!/run/current-system/sw/bin/env fish
+#!/usr/bin/env fish
 
-set WALLPAPER_DIR "$HOME/nixos-config/dots/hypr/walls"
+set -l wallpaper_dir "$HOME/.config/hypr/walls"
+set -l fallback_dir "$HOME/nixos-config/dots/hypr/walls"
 
-if not pgrep -x "awww-daemon" >/dev/null
-    awww-daemon >/dev/null 2>&1 &
+if not test -d "$wallpaper_dir"; and test -d "$fallback_dir"
+    set wallpaper_dir "$fallback_dir"
 end
 
-for i in (seq 1 20)
+if not type -q awww; or not test -d "$wallpaper_dir"
+    exit 0
+end
+
+if not pgrep -x awww-daemon >/dev/null 2>&1
+    awww-daemon </dev/null >/dev/null 2>&1 &
+    disown
+end
+
+for _ in (seq 1 30)
     if awww query >/dev/null 2>&1
         break
     end
-    sleep 0.15
+    sleep 0.1
 end
 
-for display in (hyprctl monitors -j | jq -r '.[].name')
-    set wallpaper (find "$WALLPAPER_DIR" -type f | shuf -n 1)
-    if test -n "$wallpaper"
-        awww img "$wallpaper"             --outputs "$display"             --transition-type grow             --transition-step 30             --transition-fps 60
+set -l walls (find "$wallpaper_dir" -maxdepth 2 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort)
+if test (count $walls) -eq 0
+    exit 0
+end
+
+for display in (hyprctl monitors -j 2>/dev/null | jq -r '.[].name')
+    set -l pick (printf '%s\n' $walls | shuf -n 1)
+    if test -n "$pick"
+        awww img "$pick" \
+            --outputs "$display" \
+            --transition-type grow \
+            --transition-step 30 \
+            --transition-fps 60
     end
 end
