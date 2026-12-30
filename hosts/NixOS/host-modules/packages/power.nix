@@ -15,6 +15,6 @@
   ];
   systemd.sleep.settings.Sleep.HibernateDelaySec = "30min";
 
-  boot.resumeDevice = "/dev/disk/by-uuid/629066f5-060d-4a7f-a09d-1768c0c0fc41";
+  boot.resumeDevice = "/dev/disk/by-uuid/e662c179-4be0-4093-bedf-9e24911bde29";
   security.pam.services.hyprlock = { };
 }
