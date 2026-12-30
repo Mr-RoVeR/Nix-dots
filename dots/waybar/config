@@ -56,8 +56,8 @@
             "activated": "󰅶",
             "deactivated": "󰾪"
         },
-        "tooltip-format-activated": "Idle Inhibitor: Active (Screen will not sleep)",
-        "tooltip-format-deactivated": "Idle Inhibitor: Inactive"
+        "tooltip-format-activated": "Caffeine: ON (System will stay awake)",
+        "tooltip-format-deactivated": "Caffeine: OFF (Normal sleep)"
     },
     "power-profiles-daemon": {
         "format": "{icon}",
@@ -88,7 +88,8 @@
             "󰃟",
             "󰃠"
         ],
-        "scroll-step": 5,
+        "on-scroll-up": "brightnessctl -c backlight set +5%",
+        "on-scroll-down": "brightnessctl -c backlight -n 5% set 5%-",
         "tooltip-format": "Brightness: {percent}%",
         "smooth-scrolling-threshold": 1
     },
@@ -162,27 +163,27 @@
         "format": "󰂯",
         "format-off": "󰂲",
         "format-on": "󰂯",
-        "format-connected": " 󰂱 ",
+        "format-connected": "󰂱",
         "format-connected-battery": "󰂱",
         "tooltip": true,
         "tooltip-format": "Controller: {controller_alias}\nAddress: {controller_address}\nStatus: {status}",
         "tooltip-format-connected": "Controller: {controller_alias}\nAddress: {controller_address}\nConnected: {device_alias} ({device_address})",
+        "tooltip-format-connected-battery": "Controller: {controller_alias}\nAddress: {controller_address}\nConnected: {device_alias} ({device_address})\nBattery: {device_battery_percentage}%",
         "on-click": "blueman-manager",
-        "on-click-right": "sh -c 'if bluetoothctl show 2>/dev/null | grep -q \"Powered: yes\"; then bluetoothctl power off; else rfkill unblock bluetooth 2>/dev/null || true; bluetoothctl power on; fi'",
-        "tooltip-format-connected-battery": "Controller: {controller_alias}\nAddress: {controller_address}\nConnected: {device_alias} ({device_address})\nBattery: {device_battery_percentage}%"
+        "on-click-right": "sh -c 'if bluetoothctl show 2>/dev/null | grep -q \"Powered: yes\"; then bluetoothctl power off; else rfkill unblock bluetooth 2>/dev/null || true; bluetoothctl power on; fi'"
     },
     "wireplumber": {
-        "format": "{icon}{volume}%",
+        "format": "{icon} {volume}%",
         "format-bluetooth": "󰂰 {volume}%",
-        "format-muted": "󰝟 ",
+        "format-muted": "󰝟",
         "tooltip-format": "{node_name}",
         "format-icons": [
-            " ",
-            " ",
-            " "
+            "",
+            "󰖀",
+            ""
         ],
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "on-click-right": "pavucontrol &",
+        "on-click-right": "pavucontrol",
         "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+",
         "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
         "scroll-step": 5

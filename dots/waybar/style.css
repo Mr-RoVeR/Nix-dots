@@ -15,7 +15,6 @@
 @define-color iris      #cdb0f0;
 @define-color pine      #4b9dbd;
 
-
 * {
   border: none;
   border-radius: 0;
@@ -142,7 +141,8 @@ window#waybar.hidden {
 #bluetooth:active,
 #backlight:active,
 #battery:active,
-#power-profiles-daemon:active {
+#power-profiles-daemon:active,
+#idle_inhibitor:active {
   background-color: @hl_high;
 }
 
@@ -270,7 +270,8 @@ window#waybar.hidden {
 
 #idle_inhibitor.activated,
 #idle_inhibitor.activated:hover {
-  background-color: @rose;
+  background-color: @gold;
+  border-color: @gold;
   color: @crust;
 }
 
