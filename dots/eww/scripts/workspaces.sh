@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
+resolve_socket() {
+    local runtime_dir="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" && -S "$runtime_dir/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock" ]]; then
+        printf '%s' "$runtime_dir/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock"
+        return 0
+    fi
+    local candidate=""
+    candidate="$(ls -1t "$runtime_dir"/hypr/*/.socket2.sock 2>/dev/null | head -n1 || true)"
+    [[ -S "$candidate" ]] && printf '%s' "$candidate"
+}
+
 get_active() {
     local active
     active="$(hyprctl activeworkspace -j 2>/dev/null | jq -r '.id // 1' 2>/dev/null || true)"
@@ -27,9 +38,14 @@ render() {
 }
 
 refresh_all() {
-    active="$(get_active)"
-    occupied="$(get_occupied)"
-    render
+    local next_active next_occupied
+    next_active="$(get_active)"
+    next_occupied="$(get_occupied)"
+    if [[ "$next_active" != "$active" || "$next_occupied" != "$occupied" ]]; then
+        active="$next_active"
+        occupied="$next_occupied"
+        render
+    fi
 }
 
 poll_once() {
@@ -58,13 +74,8 @@ occupied="$(get_occupied)"
 next_occupancy_refresh=$((SECONDS + 1))
 render
 
-runtime_dir="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
-socket=""
-if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
-    socket="$runtime_dir/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock"
-fi
-
 while true; do
+    socket="$(resolve_socket)"
     if [[ -n "$socket" && -S "$socket" ]] && command -v socat >/dev/null 2>&1; then
         socat -u "UNIX-CONNECT:$socket" - 2>/dev/null |
             while IFS= read -r event; do

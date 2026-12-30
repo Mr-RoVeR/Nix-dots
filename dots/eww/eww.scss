@@ -19,9 +19,22 @@ $iris: #c4a7e7;
 * {
   all: unset;
   font-family: "JetBrainsMono Nerd Font", sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: $text;
+}
+
+tooltip {
+  background-color: rgba($base, 0.96);
+  border: 1px solid $hl-med;
+  border-radius: 10px;
+  color: $text;
+
+  label {
+    padding: 5px 10px;
+    font-size: 12.5px;
+    color: $text;
+  }
 }
 
 .bar-container {
@@ -32,13 +45,13 @@ $iris: #c4a7e7;
   background-color: rgba($base, 0.92);
   border: 1px solid rgba($hl-med, 0.85);
   border-radius: 14px;
-  padding: 0 14px;
+  padding: 0 12px;
   transition: all 160ms ease-out;
 }
 
 .launcher-btn {
-  font-size: 19px;
-  padding: 0 16px 0 14px;
+  font-size: 18px;
+  padding: 0 15px 0 13px;
   color: $iris;
   border-color: rgba($iris, 0.45);
 
@@ -50,12 +63,12 @@ $iris: #c4a7e7;
 }
 
 .workspaces {
-  padding: 0 6px;
+  padding: 0 5px;
 }
 
 .ws-btn {
   margin: 5px 1px;
-  padding: 0 10px;
+  padding: 0 9px;
   border-radius: 10px;
   color: $subtle;
   transition: all 160ms ease-out;
@@ -74,7 +87,7 @@ $iris: #c4a7e7;
   }
 
   &.active {
-    padding: 0 16px;
+    padding: 0 14px;
     background-image: linear-gradient(135deg, $rose, $iris);
     color: $base;
     font-weight: 700;
@@ -82,7 +95,7 @@ $iris: #c4a7e7;
 }
 
 .window-pill {
-  padding: 0 15px;
+  padding: 0 13px;
 
   .window-title {
     color: $subtle;
@@ -91,7 +104,7 @@ $iris: #c4a7e7;
 }
 
 .clock-pill {
-  padding: 0 18px;
+  padding: 0 16px;
   border-color: rgba($rose, 0.45);
 
   &:hover {
@@ -145,7 +158,7 @@ $iris: #c4a7e7;
 }
 
 .slider-pill {
-  padding: 0 13px;
+  padding: 0 12px;
 
   &:hover {
     background-color: $overlay;
@@ -166,13 +179,26 @@ $iris: #c4a7e7;
 }
 
 .bar-scale {
-  min-width: 82px;
+  min-width: 78px;
   margin-right: 4px;
 
   trough {
     background-color: $surface;
     border-radius: 99px;
     min-height: 6px;
+  }
+
+  highlight {
+    border-radius: 99px;
+    min-height: 6px;
+  }
+
+  slider {
+    min-width: 10px;
+    min-height: 10px;
+    margin: -2px;
+    border-radius: 99px;
+    background-color: $text;
   }
 }
 
@@ -200,11 +226,11 @@ $iris: #c4a7e7;
 }
 
 .bat-pill {
-  padding: 0 14px;
+  padding: 0 12px;
 
   .bat-watt {
     color: $subtle;
-    font-size: 12.5px;
+    font-size: 12px;
   }
 
   &.good {
@@ -229,7 +255,8 @@ $iris: #c4a7e7;
     border-color: $love;
   }
 
-  &.charging {
+  &.charging,
+  &.plugged {
     color: $iris;
     border-color: rgba($iris, 0.55);
   }
@@ -237,6 +264,28 @@ $iris: #c4a7e7;
   &.unavailable {
     color: $muted;
     border-color: rgba($muted, 0.45);
+  }
+}
+
+.caffeine-btn {
+  color: $subtle;
+
+  &:hover {
+    background-color: $overlay;
+    border-color: $gold;
+    color: $gold;
+  }
+
+  &.active {
+    background-color: $love;
+    border-color: $gold;
+    color: $base;
+
+    &:hover {
+      background-color: $rose;
+      border-color: $rose;
+      color: $base;
+    }
   }
 }
 
@@ -306,10 +355,25 @@ $iris: #c4a7e7;
   }
 }
 
-.rp-scale trough {
-  background-color: $overlay;
-  border-radius: 99px;
-  min-height: 8px;
+.rp-scale {
+  trough {
+    background-color: $overlay;
+    border-radius: 99px;
+    min-height: 8px;
+  }
+
+  highlight {
+    border-radius: 99px;
+    min-height: 8px;
+  }
+
+  slider {
+    min-width: 12px;
+    min-height: 12px;
+    margin: -2px;
+    border-radius: 99px;
+    background-color: $text;
+  }
 }
 
 .rose-scale highlight {
@@ -498,6 +562,18 @@ $iris: #c4a7e7;
     border-color: rgba($rose, 0.55);
     color: $rose;
   }
+
+  &.active-love {
+    background-color: rgba($love, 0.14);
+    border-color: rgba($love, 0.6);
+    color: $love;
+  }
+
+  &.active-gold {
+    background-color: rgba($gold, 0.14);
+    border-color: rgba($gold, 0.6);
+    color: $gold;
+  }
 }
 
 .action-chip {
@@ -519,6 +595,12 @@ $iris: #c4a7e7;
     background-color: rgba($love, 0.16);
     border-color: $love;
     color: $love;
+  }
+
+  &.active-gold {
+    background-color: rgba($gold, 0.18);
+    border-color: $gold;
+    color: $gold;
   }
 }
 
@@ -612,12 +694,6 @@ $iris: #c4a7e7;
   }
 }
 
-.tile.active-love {
-  background-color: rgba($love, 0.14);
-  border-color: rgba($love, 0.6);
-  color: $love;
-}
-
 .tray {
   background: transparent;
   border: none;
@@ -629,7 +705,7 @@ $iris: #c4a7e7;
   border: 1px solid rgba($hl-med, 0.85);
   border-radius: 14px;
   min-width: 20px;
-  padding: 0 12px;
+  padding: 0 10px;
   transition: all 160ms ease-out;
 
   image {
@@ -648,6 +724,12 @@ menu {
   background-color: $base;
   border: 1px solid $hl-med;
   color: $text;
+
+  separator {
+    background-color: $hl-med;
+    min-height: 1px;
+    margin: 4px 6px;
+  }
 
   menuitem {
     padding: 5px 10px;

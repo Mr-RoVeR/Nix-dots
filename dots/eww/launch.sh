@@ -2,7 +2,6 @@
 set -euo pipefail
 
 DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-WAYBAR_DIR="$(cd -- "$DIR/../waybar" && pwd)"
 
 stop_waybar() {
     pkill -x .waybar-wrapped 2>/dev/null || true
@@ -11,6 +10,12 @@ stop_waybar() {
 
 stop_eww() {
     eww --config "$DIR" kill 2>/dev/null || true
+    for _ in $(seq 1 15); do
+        if ! eww --config "$DIR" ping >/dev/null 2>&1; then
+            break
+        fi
+        sleep 0.1
+    done
 }
 
 start_eww() {
@@ -23,8 +28,8 @@ start_eww() {
     stop_eww
     eww --config "$DIR" daemon
 
-    for _ in $(seq 1 30); do
-        if eww --config "$DIR" active-windows >/dev/null 2>&1; then
+    for _ in $(seq 1 40); do
+        if eww --config "$DIR" ping >/dev/null 2>&1 || eww --config "$DIR" active-windows >/dev/null 2>&1; then
             eww --config "$DIR" open bar
             return 0
         fi
@@ -42,9 +47,19 @@ start_waybar() {
         exit 127
     }
 
+    local waybar_dir=""
+    if [[ -d "$DIR/../waybar" ]]; then
+        waybar_dir="$(cd -- "$DIR/../waybar" && pwd)"
+    elif [[ -d "$HOME/.config/waybar" ]]; then
+        waybar_dir="$HOME/.config/waybar"
+    else
+        printf 'Waybar config directory not found (checked %s/../waybar and %s/.config/waybar)\n' "$DIR" "$HOME" >&2
+        exit 1
+    fi
+
     stop_eww
     stop_waybar
-    exec waybar --config "$WAYBAR_DIR/config" --style "$WAYBAR_DIR/style.css"
+    exec waybar --config "$waybar_dir/config" --style "$waybar_dir/style.css"
 }
 
 case "${1:-eww}" in

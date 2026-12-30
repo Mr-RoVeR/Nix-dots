@@ -5,19 +5,21 @@ EWW_CFG="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 
 emit_status() {
     if ! command -v dunstctl >/dev/null 2>&1; then
-        echo '{"count":0,"dnd":false,"icon":"󰂚"}'
+        printf '{"count":0,"dnd":false,"icon":"󰂚"}\n'
         return
     fi
 
     local paused waiting icon
-    paused="$(dunstctl is-paused 2>/dev/null || echo false)"
-    waiting="$(dunstctl count waiting 2>/dev/null || echo 0)"
+    paused="$(dunstctl is-paused 2>/dev/null || true)"
+    [[ "$paused" == "true" ]] || paused="false"
+
+    waiting="$(dunstctl count waiting 2>/dev/null || true)"
     [[ "$waiting" =~ ^[0-9]+$ ]] || waiting=0
 
     icon="󰂚"
-    if [ "$paused" = "true" ]; then
+    if [[ "$paused" == "true" ]]; then
         icon="󰂛"
-    elif [ "$waiting" -gt 0 ]; then
+    elif (( waiting > 0 )); then
         icon="󱅫"
     fi
 
@@ -30,20 +32,24 @@ case "${1:-status}" in
         ;;
     toggle-dnd)
         if command -v dunstctl >/dev/null 2>&1; then
-            dunstctl set-paused toggle
-            eww --config "$EWW_CFG" update notif="$(emit_status)"
+            dunstctl set-paused toggle 2>/dev/null || true
+            eww --config "$EWW_CFG" update "notif=$(emit_status)" >/dev/null 2>&1 || true
         fi
         ;;
     pop)
         if command -v dunstctl >/dev/null 2>&1; then
-            dunstctl history-pop
-            eww --config "$EWW_CFG" update notif="$(emit_status)"
+            dunstctl history-pop 2>/dev/null || true
+            eww --config "$EWW_CFG" update "notif=$(emit_status)" >/dev/null 2>&1 || true
         fi
         ;;
     clear)
         if command -v dunstctl >/dev/null 2>&1; then
-            dunstctl close-all
-            eww --config "$EWW_CFG" update notif="$(emit_status)"
+            dunstctl close-all 2>/dev/null || true
+            eww --config "$EWW_CFG" update "notif=$(emit_status)" >/dev/null 2>&1 || true
         fi
+        ;;
+    *)
+        printf 'Usage: %s {status|toggle-dnd|pop|clear}\n' "$0" >&2
+        exit 2
         ;;
 esac

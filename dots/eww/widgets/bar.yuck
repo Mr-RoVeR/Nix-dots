@@ -16,21 +16,21 @@
     (bar_right)))
 
 (defwidget bar_left []
-  (box :orientation "h" :space-evenly false :halign "start" :spacing 8
+  (box :orientation "h" :space-evenly false :halign "start" :spacing 6
     (button :class "pill launcher-btn"
-            :tooltip "App Launcher (Rofi)"
-            :onclick "$HOME/nixos-config/dots/rofi/launcher.sh drun &"
-            :onrightclick "$HOME/nixos-config/dots/rofi/launcher.sh run &"
+            :tooltip "App Launcher (Left: drun · Right: run)"
+            :onclick "scripts/hypr.sh launcher drun"
+            :onrightclick "scripts/hypr.sh launcher run"
       (label :text ""))
 
-    (box :class "pill workspaces" :orientation "h" :space-evenly false :spacing 4
+    (box :class "pill workspaces" :orientation "h" :space-evenly false :spacing 3
       (for ws in workspaces
         (button :class "ws-btn ${ws.active ? 'active' : ''} ${ws.occupied ? 'occupied' : 'empty'}"
-                :onclick "hyprctl dispatch 'hl.dsp.focus({ workspace = ${ws.id} })'"
+                :onclick "scripts/hypr.sh focus-workspace ${ws.id}"
           (label :text "${ws.active ? '󱓻' : ws.id}"))))
 
     (box :class "pill window-pill" :visible {active_window != ""}
-      (label :class "window-title" :limit-width 24 :text active_window))))
+      (label :class "window-title" :limit-width 22 :text active_window))))
 
 (defwidget bar_center []
   (box :orientation "h" :space-evenly false :halign "center"
@@ -44,7 +44,7 @@
         (label :class "clock-date" :text clock_date)))))
 
 (defwidget bar_right []
-  (box :orientation "h" :space-evenly false :halign "end" :spacing 8
+  (box :orientation "h" :space-evenly false :halign "end" :spacing 6
 
     (systray :class "tray" :spacing 8 :orientation "h" :icon-size 18 :prepend-new true)
 
@@ -52,42 +52,42 @@
               :onhoverlost "scripts/update.sh rev_hw=false"
       (button :class "pill hw-pill"
               :tooltip "Click to open btop"
-              :onclick "kitty --class kitty-btop -e btop &"
-        (box :orientation "h" :space-evenly false :spacing 9
-          (revealer :transition "slideleft" :reveal rev_hw :duration "260ms"
-            (box :orientation "h" :space-evenly false :spacing 10 :class "rev-pad"
+              :onclick "scripts/hypr.sh terminal-btop"
+        (box :orientation "h" :space-evenly false :spacing 8
+          (revealer :transition "slideleft" :reveal rev_hw :duration "240ms"
+            (box :orientation "h" :space-evenly false :spacing 8 :class "rev-pad"
               (label :class "disk-lbl" :text "󰋊 ${disk_usage}%")
-              (label :class "temp-lbl" :text " ${temp_c}°C")))
+              (label :class "temp-lbl" :text " ${temp_c}${temp_c == 'N/A' ? '' : '°C'}")))
           (label :class "cpu-lbl" :text " ${cpu_usage}%")
           (label :class "ram-lbl" :text " ${ram_usage}%"))))
 
     (eventbox :onhover "scripts/update.sh rev_bri=true"
               :onhoverlost "scripts/update.sh rev_bri=false"
-              :onscroll "if [ '{}' = 'up' ]; then brightnessctl -c backlight set +5%; else brightnessctl -c backlight set 5%-; fi && scripts/update.sh brightness=$(scripts/sysinfo.sh brightness)"
+              :onscroll "scripts/sysinfo.sh step-brightness {}"
       (box :class "pill slider-pill" :orientation "h" :space-evenly false :spacing 6
         (revealer :transition "slideleft" :reveal rev_bri :duration "240ms"
-          (scale :class "bar-scale gold-scale" :min 5 :max 100 :value brightness
-                 :onchange "brightnessctl -c backlight set $(printf %.0f {})% && scripts/update.sh brightness=$(printf %.0f {})"))
+          (scale :class "bar-scale gold-scale" :min 5 :max 100 :round-digits 0 :value brightness
+                 :onchange "scripts/sysinfo.sh set-brightness {}"))
         (label :class "bri-lbl" :text "󰃠 ${brightness}%")))
 
     (eventbox :onhover "scripts/update.sh rev_vol=true"
               :onhoverlost "scripts/update.sh rev_vol=false"
-              :onscroll "if [ '{}' = 'up' ]; then wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+; else wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-; fi"
+              :onscroll "scripts/sysinfo.sh step-volume {}"
       (box :class "pill slider-pill" :orientation "h" :space-evenly false :spacing 6
         (revealer :transition "slideleft" :reveal rev_vol :duration "240ms"
-          (scale :class "bar-scale rose-scale" :min 0 :max 100 :value {volume.percent}
-                 :onchange "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ $(printf %.0f {})%"))
+          (scale :class "bar-scale rose-scale" :min 0 :max 100 :round-digits 0 :value {volume.percent}
+                 :onchange "scripts/sysinfo.sh set-volume {}"))
         (button :class "vol-btn ${volume.muted ? 'muted' : ''}"
                 :tooltip "Click: Mute · Right-click: pavucontrol"
-                :onclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-                :onrightclick "pavucontrol &"
+                :onclick "scripts/sysinfo.sh toggle-mute"
+                :onrightclick "scripts/hypr.sh spawn pavucontrol"
           (label :text "${volume.icon} ${volume.muted ? 'Mute' : volume.percent}${volume.muted ? '' : '%'}"))))
 
     (eventbox :onhover "scripts/update.sh rev_net=true"
               :onhoverlost "scripts/update.sh rev_net=false"
       (button :class "pill net-pill ${network.connected ? 'connected' : 'disconnected'}"
               :tooltip "Click: nmtui · Right-click: Toggle Wi-Fi"
-              :onclick "kitty -e nmtui &"
+              :onclick "scripts/hypr.sh terminal-nmtui"
               :onrightclick "scripts/sysinfo.sh toggle-wifi &"
         (box :orientation "h" :space-evenly false :spacing 6
           (label :text "${network.icon}")
@@ -100,6 +100,11 @@
         (label :text "${battery.icon} ${battery.percent}%")
         (revealer :transition "slideright" :reveal rev_bat :duration "240ms"
           (label :class "bat-watt" :text "· ${battery.power}"))))
+
+    (button :class "pill caffeine-btn ${caffeine.active ? 'active' : ''}"
+            :tooltip "Caffeine: ${caffeine.active ? 'ON (System stays awake)' : 'OFF (Normal sleep)'}"
+            :onclick "scripts/caffeine.sh toggle"
+      (label :text "${caffeine.icon}"))
 
     (button :class "pill notif-btn ${notif.dnd ? 'dnd' : ''} ${notif.count > 0 ? 'has-notif' : ''}"
             :tooltip "Dunst (Left: Pop History · Right: DND · Middle: Clear)"

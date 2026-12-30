@@ -13,12 +13,12 @@
     (box :class "card-section sys-header" :orientation "h" :space-evenly false :spacing 12
       (label :class "nix-glyph" :text "")
       (box :orientation "v" :space-evenly false :valign "center" :hexpand true
-        (label :class "sys-title" :halign "start" :text "${host_info.user}@nixos")
+        (label :class "sys-title" :halign "start" :text "${host_info.user}@${host_info.host}")
         (label :class "sys-sub" :halign "start" :text "Gen ${host_info.gen} · ${host_info.kernel} · up ${host_info.uptime}"))
       (button :class "close-btn" :onclick "scripts/menu.sh close" (label :text "󰅖")))
 
     (button :class "card-section rings-card" :tooltip "Click to open btop"
-            :onclick "scripts/menu.sh close && nohup kitty --class kitty-btop -e btop >/dev/null 2>&1 &"
+            :onclick "scripts/menu.sh close && scripts/hypr.sh terminal-btop"
       (box :orientation "h" :space-evenly true :spacing 10
         (ring_stat :val cpu_usage  :lbl "CPU"  :icon "" :cls "foam")
         (ring_stat :val ram_usage  :lbl "RAM"  :icon "" :cls "iris")
@@ -26,30 +26,30 @@
 
     (box :class "card-section" :orientation "v" :space-evenly false :spacing 10
       (box :orientation "h" :space-evenly false :spacing 10
-        (button :class "slider-icon rose" :onclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        (button :class "slider-icon rose" :onclick "scripts/sysinfo.sh toggle-mute"
           (label :text "${volume.icon}"))
-        (scale :class "rp-scale rose-scale" :hexpand true :min 0 :max 100 :value {volume.percent}
-               :onchange "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ $(printf %.0f {})%")
+        (scale :class "rp-scale rose-scale" :hexpand true :min 0 :max 100 :round-digits 0 :value {volume.percent}
+               :onchange "scripts/sysinfo.sh set-volume {}")
         (label :class "slider-val" :text "${volume.percent}%"))
 
       (box :orientation "h" :space-evenly false :spacing 10
         (label :class "slider-icon gold" :text "󰃠")
-        (scale :class "rp-scale gold-scale" :hexpand true :min 5 :max 100 :value brightness
-               :onchange "brightnessctl -c backlight set $(printf %.0f {})% && scripts/update.sh brightness=$(printf %.0f {})")
+        (scale :class "rp-scale gold-scale" :hexpand true :min 5 :max 100 :round-digits 0 :value brightness
+               :onchange "scripts/sysinfo.sh set-brightness {}")
         (label :class "slider-val" :text "${brightness}%")))
 
     (box :orientation "v" :space-evenly false :spacing 8
       (box :orientation "h" :space-evenly true :spacing 8
         (button :class "tile ${network.connected ? 'active-foam' : ''}"
                 :tooltip "Left: nmtui · Right: Toggle Wi-Fi"
-                :onclick "scripts/menu.sh close && nohup kitty -e nmtui >/dev/null 2>&1 &"
+                :onclick "scripts/menu.sh close && scripts/hypr.sh terminal-nmtui"
                 :onrightclick "scripts/sysinfo.sh toggle-wifi &"
           (box :orientation "h" :space-evenly false :spacing 8 :halign "center"
             (label :text "${network.icon}")
             (label :limit-width 11 :text "${network.ssid}")))
         (button :class "tile ${bt_status.powered ? 'active-iris' : ''}"
                 :tooltip "Left: blueman · Right: Toggle Bluetooth"
-                :onclick "scripts/menu.sh close && nohup blueman-manager >/dev/null 2>&1 &"
+                :onclick "scripts/menu.sh close && scripts/hypr.sh spawn blueman-manager"
                 :onrightclick "scripts/sysinfo.sh toggle-bt &"
           (box :orientation "h" :space-evenly false :spacing 8 :halign "center"
             (label :text "${bt_status.icon}")
@@ -79,12 +79,16 @@
       (button :class "action-chip" :tooltip "Color Picker (hyprpicker)"
               :onclick "scripts/sysinfo.sh colorpicker"
         (label :text ""))
+      (button :class "action-chip ${caffeine.active ? 'active-gold' : ''}"
+              :tooltip "Caffeine: ${caffeine.active ? 'ON (Keep Awake)' : 'OFF (Normal Sleep)'}"
+              :onclick "scripts/caffeine.sh toggle"
+        (label :text "${caffeine.icon}"))
       (button :class "action-chip ${notif.dnd ? 'active' : ''}" :tooltip "Do Not Disturb (Dunst)"
               :onclick "scripts/notify.sh toggle-dnd"
         (label :text "󰂛")))
 
     (box :class "card-section ctrl-footer" :orientation "h" :space-evenly true
-      (label :class "cal-stat gold" :text " ${temp_c}°C")
+      (label :class "cal-stat gold" :text " ${temp_c}${temp_c == 'N/A' ? '' : '°C'}")
       (label :class "cal-stat foam" :text "${battery.icon} ${battery.percent}% (${battery.power})"))))
 
 (defwidget ring_stat [val lbl icon cls]

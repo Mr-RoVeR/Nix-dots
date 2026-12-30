@@ -17,12 +17,16 @@ case "${1:-}" in
         ;;
     toggle)
         target="${2:-}"
-        [ -z "$target" ] && exit 1
-        if eww --config "$EWW_CFG" active-windows 2>/dev/null | grep -q "$target"; then
+        [[ -n "$target" ]] || exit 1
+        if eww --config "$EWW_CFG" active-windows 2>/dev/null | grep -Eq "(^|: )${target}$"; then
             eww --config "$EWW_CFG" close "$target"
         else
             close_all
             eww --config "$EWW_CFG" open "$target"
         fi
+        ;;
+    *)
+        printf 'Usage: %s {close|toggle <window>}\n' "$0" >&2
+        exit 2
         ;;
 esac

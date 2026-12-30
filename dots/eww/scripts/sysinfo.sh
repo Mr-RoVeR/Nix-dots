@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
+export LC_ALL=C
 
 EWW_CFG="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 EWW_BIN=(eww --config "$EWW_CFG")
@@ -10,6 +11,7 @@ notify() {
 
 clamp_percent() {
     local value="${1:-0}"
+    value="${value%%.*}"
     [[ "$value" =~ ^[0-9]+$ ]] || value=0
     (( value < 0 )) && value=0
     (( value > 100 )) && value=100
@@ -18,16 +20,30 @@ clamp_percent() {
 
 get_dbus_profile() {
     command -v busctl >/dev/null 2>&1 || return 1
-    busctl get-property \
-        net.hadess.PowerProfiles \
-        /net/hadess/PowerProfiles \
-        net.hadess.PowerProfiles \
-        ActiveProfile 2>/dev/null | awk -F'"' '{print $2}'
+    local out=""
+    out="$(busctl get-property \
+        org.freedesktop.UPower.PowerProfiles \
+        /org/freedesktop/UPower/PowerProfiles \
+        org.freedesktop.UPower.PowerProfiles \
+        ActiveProfile 2>/dev/null | awk -F'"' '{print $2}')"
+    if [[ -z "$out" ]]; then
+        out="$(busctl get-property \
+            net.hadess.PowerProfiles \
+            /net/hadess/PowerProfiles \
+            net.hadess.PowerProfiles \
+            ActiveProfile 2>/dev/null | awk -F'"' '{print $2}')"
+    fi
+    [[ -n "$out" ]] && printf '%s' "$out"
 }
 
 set_dbus_profile() {
     local target="$1"
     command -v busctl >/dev/null 2>&1 || return 1
+    busctl set-property \
+        org.freedesktop.UPower.PowerProfiles \
+        /org/freedesktop/UPower/PowerProfiles \
+        org.freedesktop.UPower.PowerProfiles \
+        ActiveProfile s "$target" >/dev/null 2>&1 ||
     busctl set-property \
         net.hadess.PowerProfiles \
         /net/hadess/PowerProfiles \
@@ -200,7 +216,6 @@ case "${1:-}" in
         fi
 
         capacity="$(<"$battery_dir/capacity")"
-        [[ "$capacity" =~ ^[0-9]+$ ]] || capacity=0
         capacity="$(clamp_percent "$capacity")"
         status="$(cat "$battery_dir/status" 2>/dev/null || printf 'Unknown')"
 
@@ -224,6 +239,9 @@ case "${1:-}" in
         if [[ "$status" == "Charging" ]]; then
             icon="󰂄"
             class="charging"
+        elif [[ "$status" == "Full" || "$status" == "Not charging" ]]; then
+            icon="󰚥"
+            class="plugged"
         elif (( capacity <= 15 )); then
             icon="󰁺"
             class="critical"
@@ -247,7 +265,6 @@ case "${1:-}" in
     brightness)
         value=""
         if command -v brightnessctl >/dev/null 2>&1; then
-            # brightnessctl -m columns: device,class,current,percentage,max.
             value="$(brightnessctl -m -c backlight 2>/dev/null | awk -F, 'NR == 1 { gsub(/%/, "", $4); if ($4 ~ /^[0-9]+$/) print $4; exit }')"
         fi
 
@@ -263,6 +280,55 @@ case "${1:-}" in
             done
         fi
         printf '%s\n' "$(clamp_percent "${value:-0}")"
+        ;;
+
+    set-brightness)
+        target="$(clamp_percent "${2:-50}")"
+        (( target < 5 )) && target=5
+        if command -v brightnessctl >/dev/null 2>&1; then
+            brightnessctl -c backlight set "${target}%" >/dev/null 2>&1 || true
+            "${EWW_BIN[@]}" update "brightness=${target}" >/dev/null 2>&1 || true
+        else
+            notify "Brightness" "brightnessctl is not installed"
+        fi
+        ;;
+
+    step-brightness)
+        dir="${2:-up}"
+        if command -v brightnessctl >/dev/null 2>&1; then
+            if [[ "$dir" == "up" ]]; then
+                brightnessctl -c backlight set +5% >/dev/null 2>&1 || true
+            else
+                brightnessctl -c backlight -n 5% set 5%- >/dev/null 2>&1 || true
+            fi
+            "${EWW_BIN[@]}" update "brightness=$("$0" brightness)" >/dev/null 2>&1 || true
+        else
+            notify "Brightness" "brightnessctl is not installed"
+        fi
+        ;;
+
+    set-volume)
+        target="$(clamp_percent "${2:-50}")"
+        if command -v wpctl >/dev/null 2>&1; then
+            wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ "${target}%" >/dev/null 2>&1 || true
+        fi
+        ;;
+
+    step-volume)
+        dir="${2:-up}"
+        if command -v wpctl >/dev/null 2>&1; then
+            if [[ "$dir" == "up" ]]; then
+                wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ >/dev/null 2>&1 || true
+            else
+                wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- >/dev/null 2>&1 || true
+            fi
+        fi
+        ;;
+
+    toggle-mute)
+        if command -v wpctl >/dev/null 2>&1; then
+            wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle >/dev/null 2>&1 || true
+        fi
         ;;
 
     network)
@@ -314,9 +380,9 @@ case "${1:-}" in
                 nmcli radio wifi on
             fi
             sleep 0.3
-            "${EWW_BIN[@]}" update "network=$("$0" network)"
+            "${EWW_BIN[@]}" update "network=$("$0" network)" >/dev/null 2>&1 || true
         else
-            notify "Wi-Fi" "NetworkManager is not available"
+            notify "Wi-Fi" "NetworkManager (nmcli) is not available"
             exit 1
         fi
         ;;
@@ -344,7 +410,7 @@ case "${1:-}" in
             exit 1
         fi
         sleep 0.3
-        "${EWW_BIN[@]}" update "bt_status=$("$0" bluetooth)"
+        "${EWW_BIN[@]}" update "bt_status=$("$0" bluetooth)" >/dev/null 2>&1 || true
         ;;
 
     mic)
@@ -358,7 +424,7 @@ case "${1:-}" in
     toggle-mic)
         if command -v wpctl >/dev/null 2>&1; then
             wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle 2>/dev/null || true
-            "${EWW_BIN[@]}" update "mic_muted=$("$0" mic)"
+            "${EWW_BIN[@]}" update "mic_muted=$("$0" mic)" >/dev/null 2>&1 || true
         else
             notify "Microphone" "wpctl is not available"
         fi
@@ -377,36 +443,40 @@ case "${1:-}" in
     cycle-profile)
         current="$(get_profile)"
         case "$current" in
-            power-saver|powersave) next="balanced" ;;
-            balanced) next="performance" ;;
+            *power-saver*|*powersave*) next="balanced" ;;
+            *balanced*) next="performance" ;;
             *) next="power-saver" ;;
         esac
         if ! set_profile "$next"; then
             notify "Power profile" "No supported power profile service was found"
         fi
-        "${EWW_BIN[@]}" update "power_prof=$("$0" profile)"
+        "${EWW_BIN[@]}" update "power_prof=$("$0" profile)" >/dev/null 2>&1 || true
         ;;
 
     host)
         generation="$(get_nixos_generation)"
         kernel="$(uname -r)"
+        hostname_val="$(uname -n 2>/dev/null || printf 'nixos')"
         read -r uptime_seconds _ < /proc/uptime
         uptime_integer="${uptime_seconds%.*}"
         uptime_text="$((uptime_integer / 3600))h $(((uptime_integer % 3600) / 60))m"
         jq -nc \
             --arg user "${USER:-$(id -un)}" \
+            --arg host "$hostname_val" \
             --arg gen "$generation" \
             --arg kernel "$kernel" \
             --arg uptime "$uptime_text" \
-            '{user:$user,gen:$gen,kernel:$kernel,uptime:$uptime}'
+            '{user:$user,host:$host,gen:$gen,kernel:$kernel,uptime:$uptime}'
         ;;
 
     screenshot)
         "$EWW_CFG/scripts/menu.sh" close
-        if ! command -v grim >/dev/null 2>&1 || ! command -v slurp >/dev/null 2>&1; then
-            notify "Screenshot" "Install grim and slurp to capture a region"
-            exit 1
-        fi
+        for tool in grim slurp wl-copy; do
+            if ! command -v "$tool" >/dev/null 2>&1; then
+                notify "Screenshot" "$tool is not installed"
+                exit 1
+            fi
+        done
         nohup bash -c '
             sleep 0.25
             area="$(slurp)" || exit 0
@@ -467,7 +537,7 @@ case "${1:-}" in
         ;;
 
     *)
-        printf 'Usage: %s {cpu|ram|temp|disk|battery|brightness|network|toggle-wifi|bluetooth|toggle-bt|mic|toggle-mic|profile|cycle-profile|host|screenshot|colorpicker|clipboard}\n' "$0" >&2
+        printf 'Usage: %s {cpu|ram|temp|disk|battery|brightness|set-brightness|step-brightness|set-volume|step-volume|toggle-mute|network|toggle-wifi|bluetooth|toggle-bt|mic|toggle-mic|profile|cycle-profile|host|screenshot|colorpicker|clipboard}\n' "$0" >&2
         exit 2
         ;;
 esac
