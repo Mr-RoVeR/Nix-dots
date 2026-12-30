@@ -1,10 +1,12 @@
 set fish_greeting
-set VIRTUAL_ENV_DISABLE_PROMPT 1
+set -gx VIRTUAL_ENV_DISABLE_PROMPT 1
 set -gx MANPAGER "sh -c 'bat -l man -p'"
-set -x SHELL /run/current-system/sw/bin/fish
+set -gx SHELL /run/current-system/sw/bin/fish
 
-set -U __done_min_cmd_duration 10000
-set -U __done_notification_urgency_level low
 if status --is-interactive
-    source (/etc/profiles/per-user/rover/bin/starship init fish --print-full-init | psub)
+    set -q __done_min_cmd_duration; or set -U __done_min_cmd_duration 10000
+    set -q __done_notification_urgency_level; or set -U __done_notification_urgency_level low
+    if type -q starship
+        starship init fish | source
+    end
 end

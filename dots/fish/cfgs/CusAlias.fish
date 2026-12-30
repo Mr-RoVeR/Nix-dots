@@ -45,7 +45,7 @@ alias cdd 'cd ~/nixos-config/dots/'
 
 #NixOS alias
 alias NixRebuild 'sudo nixos-rebuild switch --flake /home/rover/nixos-config#NixOS'
-alias !hypr 'dbus-run-session start-hyprland'
+# !hypr is defined as a safe, logged function in CusFunction.fish
 alias ns nix-search
 
 #Editor
