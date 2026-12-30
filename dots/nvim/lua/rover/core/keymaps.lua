@@ -90,7 +90,7 @@ map("n", "<leader>sc", "<cmd>nohlsearch<CR>", { silent = true, desc = "Clear sea
 -- Terminal and Tools
 map("n", "<leader>tl", function()
 	vim.cmd("12split")
-	vim.cmd("terminal livs")
+	vim.cmd("terminal fish -c livs")
 	vim.cmd("startinsert")
 end, { silent = true, desc = "Start live server (livs)" })
 

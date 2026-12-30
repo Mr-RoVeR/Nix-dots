@@ -24,6 +24,8 @@ local function default_compile_command()
 		return ("node %s"):format(file)
 	elseif ft == "sh" or ft == "bash" then
 		return ("bash %s"):format(file)
+	elseif ft == "fish" then
+		return ("fish %s"):format(file)
 	elseif ft == "rust" then
 		return ("rustc %s -o %s && %s"):format(file, output, output)
 	elseif ft == "go" then

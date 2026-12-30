@@ -96,7 +96,7 @@ return {
 				-- Code actions & LSP
 				map("<leader>ca", vim.lsp.buf.code_action, "Code actions")
 				map("<leader>cr", vim.lsp.buf.rename, "Rename symbol")
-				map("<leader>cR", "<cmd>LspRestart<CR>", "Restart LSP")
+				map("<leader>cR", "<cmd>lsp restart<CR>", "Restart LSP")
 				map("<leader>ci", "<cmd>checkhealth vim.lsp<CR>", "LSP info")
 
 				-- code Diagnostics
