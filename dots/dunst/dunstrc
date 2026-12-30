@@ -2,7 +2,7 @@
     monitor = 0
     follow = mouse
     origin = top-right
-    offset = (15, 15)
+    offset = (15, 62)
     width = 340
     height = (0, 220)
     gap_size = 10

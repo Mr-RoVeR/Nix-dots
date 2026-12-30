@@ -1,61 +1,48 @@
 window {
-  border-radius: 10px;
-  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 14px;
+  background-color: rgba(25, 23, 36, 0.88);
+  border: 2px solid rgba(196, 167, 231, 0.45);
 }
+
 #inner-box {
-  background-color: rgba(0, 0, 0, 0.7);
-  border-radius: 10px;
-  padding: 15px;
+  background-color: rgba(31, 29, 46, 0.90);
+  border-radius: 12px;
+  padding: 16px;
 }
+
 #bar {
   margin: 0px;
-  font-size: 16px;
-  font-family: Product Sans;
+  font-size: 14px;
+  font-family: "JetBrainsMono Nerd Font";
 }
 
 button,
 image {
   background: none;
-  opacity: 0.8;
+  opacity: 0.92;
   border-style: none;
   box-shadow: none;
-  color: #eceff4;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: 25px;
-  padding-right: 25px;
+  color: #e0def4;
+  padding: 10px 24px;
 }
 
 button {
-  padding-top: 10px;
-  margin: 5px;
+  margin: 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(64, 61, 82, 0.8);
+  background-color: rgba(38, 35, 58, 0.72);
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
-button:hover {
-  background: linear-gradient(
-    165deg,
-    rgba(8, 24, 46, 0.85),
-    rgba(86, 168, 231, 0.85),
-    rgba(229, 63, 135, 0.85)
-  );
-  border-style: solid;
-  border-width: 1px;
-  border-color: rgba(8, 24, 46, 0.85);
-  border-radius: 10px;
-}
-
+button:hover,
 button:focus {
-  background: linear-gradient(
-    165deg,
-    rgba(8, 24, 46, 0.85),
-    rgba(86, 168, 231, 0.85),
-    rgba(229, 63, 135, 0.85)
-  );
-  border-color: rgba(8, 24, 46, 0.85);
-  border-radius: 10px;
+  background-image: linear-gradient(135deg, rgba(196, 167, 231, 0.88), rgba(235, 188, 186, 0.88));
+  border: 1px solid #c4a7e7;
+  color: #191724;
+  border-radius: 12px;
 }
 
 grid {
-  border-radius: 5px;
-  padding: 15px;
+  border-radius: 10px;
+  padding: 12px;
 }

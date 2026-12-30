@@ -471,6 +471,10 @@ case "${1:-}" in
 
     screenshot)
         "$EWW_CFG/scripts/menu.sh" close
+        if [[ -x "$HOME/.config/hypr/scripts/screenshot.sh" ]]; then
+            nohup bash -c 'sleep 0.25; exec "$1" area' _ "$HOME/.config/hypr/scripts/screenshot.sh" </dev/null >/dev/null 2>&1 &
+            exit 0
+        fi
         for tool in grim slurp wl-copy; do
             if ! command -v "$tool" >/dev/null 2>&1; then
                 notify "Screenshot" "$tool is not installed"
@@ -508,6 +512,10 @@ case "${1:-}" in
 
     clipboard)
         "$EWW_CFG/scripts/menu.sh" close
+        if [[ -x "$HOME/.config/hypr/scripts/clipboard.sh" ]]; then
+            nohup bash -c 'sleep 0.15; exec "$1"' _ "$HOME/.config/hypr/scripts/clipboard.sh" </dev/null >/dev/null 2>&1 &
+            exit 0
+        fi
         for tool in cliphist rofi wl-copy; do
             if ! command -v "$tool" >/dev/null 2>&1; then
                 notify "Clipboard" "$tool is not installed"

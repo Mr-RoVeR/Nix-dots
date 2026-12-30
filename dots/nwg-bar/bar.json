@@ -1,8 +1,13 @@
 [
   {
     "label": "Lock",
-    "exec": "hyprlock",
+    "exec": "/home/rover/.config/hypr/scripts/lock.sh",
     "icon": "/run/current-system/sw/share/icons/Papirus-Dark/16x16/actions/system-lock-screen.svg"
+  },
+  {
+    "label": "Suspend",
+    "exec": "systemctl suspend-then-hibernate",
+    "icon": "/run/current-system/sw/share/icons/Papirus-Dark/16x16/actions/system-suspend.svg"
   },
   {
     "label": "Logout",

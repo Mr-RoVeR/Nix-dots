@@ -30,7 +30,7 @@ case "${1:-}" in
         ws="${2:-}"
         [[ "$ws" =~ ^[0-9]+$ ]] || exit 1
         if is_lua_hyprland; then
-            hyprctl dispatch "hl.dsp.focus({ workspace = \"$ws\" })" >/dev/null 2>&1
+            hyprctl dispatch "hl.dsp.focus({ workspace = $ws })" >/dev/null 2>&1
         else
             hyprctl dispatch workspace "$ws" >/dev/null 2>&1
         fi
