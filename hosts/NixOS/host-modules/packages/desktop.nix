@@ -2,6 +2,13 @@
 {
   programs.hyprlock.enable = true;
   programs.dconf.enable = true;
+  security.polkit.enable = true;
+  services.blueman.enable = true;
+
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  };
 
   services.xserver.xkb = {
     layout = "us";

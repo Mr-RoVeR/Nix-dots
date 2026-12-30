@@ -6,7 +6,6 @@
     git
     nix-search-cli
     papirus-icon-theme
-    hyprpolkitagent
     brightnessctl
     nwg-displays
     dmidecode
